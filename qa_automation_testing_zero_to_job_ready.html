@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA मराठी अकॅडमी २०२६ | Automation Testing (Zero to Job-Ready)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Devanagari"', '"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    code, pre {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.06);
+    }
+    /* Print styling for crisp Devanagari Marathi PDF export */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #pdf-print-modal, #pdf-print-modal * {
+        visibility: visible !important;
+      }
+      #pdf-print-modal {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+      #pdf-print-actions {
+        display: none !important;
+      }
+      #pdf-print-area {
+        border: none !important;
+        box-shadow: none !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 16px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Login / Profile Setup Modal -->
+  <div id="auth-modal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-11 h-11 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-xl">QA</div>
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">QA मराठी अकॅडमी मध्ये स्वागत!</h2>
+          <p class="text-xs text-slate-500">तुमचा प्रोग्रेस रिअल-टाइममध्ये ऑटोमॅटिक सेव्ह होईल</p>
+        </div>
+      </div>
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">तुमचे पूर्ण नाव (Full Name)</label>
+          <input id="login-name" type="text" required placeholder="उदा. गजानन जाधव" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">ईमेल / युजरनेम (Email or Username)</label>
+          <input id="login-email" type="text" required placeholder="उदा. gajanan@qa.in" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">सध्याची पार्श्वभूमी (Current Background)</label>
+          <select id="login-bg" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm bg-white">
+            <option value="Non-IT (Design / Marketing / Media)">Non-IT (Design / Marketing / Media)</option>
+            <option value="Non-IT (Commerce / Arts / Science)">Non-IT (Commerce / Arts / Science)</option>
+            <option value="Manual Tester (Switching to Automation)">Manual Tester (Automation मध्ये स्विच)</option>
+            <option value="Fresher / Career Gap">Fresher / Career Gap</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">ध्येय (Target Role - 30 Days)</label>
+          <select id="login-role" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm bg-white">
+            <option value="Automation QA Engineer (Playwright + Selenium)">Automation QA Engineer (Playwright + Selenium)</option>
+            <option value="SDET / Full-Stack QA">SDET / Full-Stack QA (UI + API + CI/CD)</option>
+            <option value="QA Automation + AI Testing">QA Automation + 2026 AI Testing</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition shadow-md">
+          शिकण्यास सुरुवात करा (Login & Auto-Save)
+        </button>
+      </form>
+      <p class="text-[11px] text-slate-500 mt-4 text-center">
+        तुमचा सर्व डेटा तुमच्या ब्राउझरमध्ये सुरक्षित राहतो आणि GitHub Pages लिंकवरूनही वापरता येतो.
+      </p>
+    </div>
+  </div>
+
+  <!-- Profile / Backup / GitHub Hosting Guide Modal -->
+  <div id="profile-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-slate-900">प्रोफाइल, डेटा बॅकअप आणि GitHub सेटअप</h3>
+        <button id="close-profile-modal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+      </div>
+      <div id="profile-details-box" class="bg-slate-50 rounded-xl p-4 border border-slate-200 mb-4 text-sm space-y-1"></div>
+      <div class="space-y-3 mb-5">
+        <h4 class="text-sm font-bold text-slate-800">डेटा बॅकअप (दुसऱ्या डिव्हाइसवर नेण्यासाठी)</h4>
+        <div class="flex flex-wrap gap-2">
+          <button id="export-data-btn" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
+            ⬇️ Progress Backup (.json) डाउनलोड करा
+          </button>
+          <label class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold cursor-pointer">
+            ⬆️ Backup Restore करा
+            <input id="import-data-input" type="file" accept=".json" class="hidden" />
+          </label>
+        </div>
+      </div>
+      <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 text-xs text-slate-700 space-y-2 mb-5">
+        <h4 class="font-bold text-indigo-900 text-sm">🌐 हे अ‍ॅप GitHub वर मोफत लाईव्ह कसे करावे?</h4>
+        <ol class="list-decimal list-inside space-y-1">
+          <li>GitHub वर नवीन Repository तयार करा (उदा. <code class="bg-white px-1 rounded">qa-marathi-academy</code>).</li>
+          <li>ही फाईल <code class="bg-white px-1 rounded">index.html</code> नावाने तिथे Upload करा.</li>
+          <li><strong>Settings → Pages → Branch: main</strong> निवडा आणि Save करा.</li>
+          <li>१ मिनिटात तुमची लाईव्ह लिंक तयार होईल — ती मोबाईल किंवा लॅपटॉपवर कुठेही वापरा!</li>
+        </ol>
+      </div>
+      <div class="flex justify-between items-center pt-3 border-t border-slate-200">
+        <button id="switch-user-btn" class="text-xs font-semibold text-rose-600 hover:underline">दुसऱ्या युजरने लॉगिन करा (Switch User)</button>
+        <button id="close-profile-btn-2" class="px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold">बंद करा</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF Notes Print Modal -->
+  <div id="pdf-print-modal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden items-center justify-center p-2 sm:p-6">
+    <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 flex flex-col max-h-[92vh]">
+      <div id="pdf-print-actions" class="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-b border-slate-200 bg-slate-50 rounded-t-2xl">
+        <div class="text-sm font-bold text-slate-800">📄 मराठी PDF Notes प्रिव्ह्यू</div>
+        <div class="flex items-center gap-2">
+          <button id="trigger-print-pdf-btn" class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5">
+            🖨️ PDF म्हणून Save / Print करा
+          </button>
+          <button id="download-html-notes-btn" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
+            ⬇️ Notes फाईल डाउनलोड
+          </button>
+          <button id="close-pdf-modal-btn" class="px-3 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold">बंद करा</button>
+        </div>
+      </div>
+      <div id="pdf-print-area" class="p-6 sm:p-8 overflow-y-auto text-slate-800 space-y-5">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-extrabold text-sm shrink-0 shadow-sm">
+          QA
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">QA मराठी अकॅडमी २०२६</h1>
+          <p class="text-[11px] text-slate-500 hidden sm:block">Non-IT ते Automation QA Engineer (३०-दिवसीय कोर्स)</p>
+        </div>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+        <button data-nav="dashboard" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">📊 डॅशबोर्ड</button>
+        <button data-nav="curriculum" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">📚 अभ्यासक्रम</button>
+        <button data-nav="playground" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">🛠️ प्रॅक्टिस लॅब</button>
+        <button data-nav="projects" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">🚀 प्रोजेक्ट्स</button>
+        <button data-nav="interview" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">🎯 मुलाखत तयारी</button>
+      </nav>
+
+      <!-- User Status & Profile -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden sm:flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full text-[11px] font-semibold text-emerald-700">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="header-progress-pill">0% पूर्ण</span>
+        </div>
+        <button id="open-profile-btn" class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700">
+          <span id="header-avatar" class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xs">U</span>
+          <span id="header-username" class="hidden sm:inline max-w-[100px] truncate">User</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div class="md:hidden flex items-center gap-1 px-3 py-2 border-t border-slate-100 overflow-x-auto bg-slate-50">
+      <button data-nav="dashboard" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">📊 डॅशबोर्ड</button>
+      <button data-nav="curriculum" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">📚 अभ्यासक्रम</button>
+      <button data-nav="playground" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">🛠️ प्रॅक्टिस लॅब</button>
+      <button data-nav="projects" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">🚀 प्रोजेक्ट्स</button>
+      <button data-nav="interview" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">🎯 मुलाखत तयारी</button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+    <!-- VIEW 1: DASHBOARD -->
+    <section id="view-dashboard" class="view-section space-y-6"></section>
+
+    <!-- VIEW 2: CURRICULUM -->
+    <section id="view-curriculum" class="view-section hidden"></section>
+
+    <!-- VIEW 3: INTERACTIVE QA PLAYGROUND -->
+    <section id="view-playground" class="view-section hidden space-y-6"></section>
+
+    <!-- VIEW 4: INDUSTRY PROJECTS -->
+    <section id="view-projects" class="view-section hidden space-y-6"></section>
+
+    <!-- VIEW 5: INTERVIEW PREP -->
+    <section id="view-interview" class="view-section hidden space-y-6"></section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
+    QA मराठी अकॅडमी २०२६ • Non-IT ते Automation QA Engineer (३०-दिवसीय प्रॅक्टिकल प्लॅटफॉर्म) • सर्व प्रोग्रेस ऑटोमॅटिक सेव्ह होतो
+  </footer>
+
+<script>
+// ============================================================
+// 1. CURRICULUM DATA (8 Comprehensive Chapters - 2026 Edition)
+// ============================================================
+const CHAPTERS = [
+  {
+    id: 1,
+    days: "दिवस १ - ३",
+    title: "सॉफ्टवेअर टेस्टिंगचा पाया (Non-IT ते QA)",
+    subtitle: "SDLC, STLC, Testing Types, Test Cases व Jira Bug Reporting",
+    badge: "पायाभूत (Foundation)",
+    summaryMr: "तुम्ही Non-IT बॅकग्राऊंडचे असलात तरी काळजी करू नका. सॉफ्टवेअर टेस्टिंग म्हणजे एखाद्या अ‍ॅपमधील चुका (Bugs) शोधणे आणि वापरकर्त्याला उत्तम अनुभव मिळेल याची खात्री करणे. जसे एखादे डिझाईन प्रिंटला पाठवण्यापूर्वी प्रूफ-रीडिंग करतो, तसेच सॉफ्टवेअर रिलीजपूर्वी टेस्टिंग केले जाते.",
+    concepts: [
+      {
+        heading: "१. SDLC आणि STLC म्हणजे काय?",
+        body: "<strong>SDLC (Software Development Life Cycle)</strong> म्हणजे सॉफ्टवेअर बनवण्याची संपूर्ण प्रक्रिया: Requirement → Design → Coding → Testing → Deployment → Maintenance.<br><strong>STLC (Software Testing Life Cycle)</strong> ही फक्त टेस्टिंग टीमची प्रक्रिया आहे: Requirement Analysis → Test Planning → Test Case Design → Environment Setup → Test Execution → Test Closure."
+      },
+      {
+        heading: "२. Manual vs Automation Testing",
+        body: "<strong>Manual Testing:</strong> माणूस स्वतः अ‍ॅप उघडून बटणे क्लिक करून तपासतो. नवीन फीचर्स आणि UI तपासण्यासाठी हे गरजेचे आहे.<br><strong>Automation Testing:</strong> आपण एकदा कोड (Script) लिहितो आणि कॉम्प्युटर रोज रात्री किंवा प्रत्येक अपडेटनंतर हजारो टेस्ट्स आपोआप रन करतो. २०२६ मध्ये कंपन्यांना दोन्ही येणारे <strong>Automation QA Engineers</strong> हवे असतात."
+      },
+      {
+        heading: "३. महत्त्वाचे टेस्टिंग प्रकार (मुलाखतीसाठी खूप महत्त्वाचे)",
+        body: "<ul class='list-disc list-inside space-y-1'><li><strong>Smoke Testing:</strong> बिल्ड मिळाल्यावर मुख्य फीचर्स (उदा. Login) चालू आहेत का हे तपासणे.</li><li><strong>Sanity Testing:</strong> एखाद्या छोट्या बदला किंवा बग फिक्सनंतर तो भाग नीट चालतोय का ते तपासणे.</li><li><strong>Regression Testing:</strong> नवीन कोड टाकल्यामुळे जुने चालू फीचर्स बिघडले नाहीत ना, हे तपासणे (हे प्रामुख्याने Automation ने केले जाते!).</li><li><strong>Severity vs Priority:</strong> <em>Severity</em> म्हणजे बगचा तांत्रिक परिणाम (उदा. अ‍ॅप क्रॅश होणे = High Severity). <em>Priority</em> म्हणजे तो बग किती लवकर फिक्स करायचा आहे (उदा. होमपेजवर कंपनीच्या लोगोचे स्पेलिंग चुकणे = Low Severity पण High Priority!).</li></ul>"
+      }
+    ],
+    codeTitle: "उदाहरण: स्टँडर्ड Test Case आणि Jira Bug Report फॉरमॅट",
+    code: `// Test Case ID: TC_LOGIN_001
+Title: Verify valid user login on E-Commerce App
+Pre-condition: User is registered and on /login page
+Steps:
+  1. Enter valid email "gajanan@test.com"
+  2. Enter valid password "Password@123"
+  3. Click "Login" button
+Expected Result: User should be redirected to Dashboard with "Welcome" message.
+
+// Bug Report (Jira Format):
+Bug ID: BUG-104 | Severity: High | Priority: P1
+Summary: Checkout button unresponsive on mobile Safari
+Steps to Reproduce: Add item -> Go to Cart -> Tap Checkout
+Actual Result: Spinner keeps loading forever (Console 500 error)
+Expected Result: Redirect to Payment Gateway`,
+    practical: {
+      title: "इंडस्ट्री प्रॅक्टिकल १: तुमचा पहिला Test Suite आणि Bug Report तयार करा",
+      steps: [
+        "Flipkart किंवा Amazon च्या Login आणि Cart पेजचे ५ Positive आणि ५ Negative Test Cases लिहा (उदा. चुकीचा पासवर्ड, रिकामा ईमेल, स्पेशल कॅरेक्टर्स).",
+        "खालील 'प्रॅक्टिस लॅब' मधील Jira Bug Report Builder वापरून किमान २ बग रिपोर्ट्स तयार करा.",
+        "Severity High पण Priority Low असलेले १ उदाहरण स्वतःच्या शब्दात नोट्समध्ये लिहा."
+      ]
+    },
+    quiz: [
+      {
+        q: "नवीन फीचर अ‍ॅड केल्यानंतर जुनी सर्व फंक्शनॅलिटी नीट काम करतेय का हे तपासण्यासाठी कोणते टेस्टिंग करतात?",
+        options: ["Smoke Testing", "Regression Testing", "Unit Testing", "Beta Testing"],
+        ans: 1,
+        exp: "बरोबर! जुने फीचर्स नवीन बदलामुळे बिघडले नाहीत ना, हे तपासण्यासाठी Regression Testing केले जाते."
+      },
+      {
+        q: "कंपनीच्या होमपेजवर कंपनीच्या नावाचे स्पेलिंग चुकले आहे. याची Severity आणि Priority काय असेल?",
+        options: ["High Severity, Low Priority", "Low Severity, High Priority", "High Severity, High Priority", "Low Severity, Low Priority"],
+        ans: 1,
+        exp: "अ‍ॅप क्रॅश होत नाहीये म्हणून Severity Low, पण ब्रँड इमेजसाठी तात्काळ दुरुस्त करावे लागेल म्हणून Priority High!"
+      }
+    ],
+    notesCheatsheet: [
+      "SDLC टप्पे: Requirement -> Design -> Development -> Testing -> Deployment -> Maintenance.",
+      "STLC टप्पे: Requirement Analysis -> Test Planning -> Test Design -> Execution -> Closure.",
+      "Smoke = Build Verification (मुख्य फ्लो चालतो का?); Regression = जुने फीचर्स सुरक्षित आहेत का?",
+      "Severity (QA ठरवतो) = तांत्रिक नुकसान; Priority (PM/Lead ठरवतो) = फिक्स करण्याची घाई."
+    ]
+  },
+  {
+    id: 2,
+    days: "दिवस ४ - ८",
+    title: "प्रोग्रामिंगचा पाया - शून्यातून (JS & Java for QA)",
+    subtitle: "Variables, Loops, Functions, Arrays आणि OOPs (कोडिंगची भीती संपवा)",
+    badge: "प्रोग्रामिंग (Coding)",
+    summaryMr: "अनेक Non-IT विद्यार्थ्यांना वाटते की आपल्याला कोडिंग जमणार नाही. पण Automation QA साठी तुम्हाला अ‍ॅप डेव्हलपर व्हायचे नाही! तुम्हाला फक्त लॉजिक वापरून टेस्ट स्क्रिप्ट्स लिहिता आल्या पाहिजेत. या चॅप्टरमध्ये आपण JavaScript आणि Java चे सर्वात महत्त्वाचे नियम सोप्या मराठीत शिकू.",
+    concepts: [
+      {
+        heading: "१. Variables, Data Types आणि Conditions",
+        body: "<strong>Variable</strong> म्हणजे डेटा साठवण्याचा डबा (उदा. <code>let userName = 'Gajanan';</code> किंवा Java मध्ये <code>String userName = \"Gajanan\";</code>).<br><strong>If-Else:</strong> जर लॉगिन यशस्वी झाले तर टेस्ट Pass, नाहीतर Fail — हा निर्णय <code>if (status === 200)</code> ने घेतला जातो."
+      },
+      {
+        heading: "२. Loops आणि Arrays (एकच काम १०० वेळा करणे)",
+        body: "जर तुम्हाला एका वेबसाईटवरच्या ५० लिंक्स तपासायच्या असतील, तर ५० वेळा कोड न लिहिता आपण <strong>Array (यादी)</strong> आणि <strong>For Loop</strong> वापरतो. यामुळे कोड छोटा आणि वेगवान होतो."
+      },
+      {
+        heading: "३. OOPs संकल्पना (मुलाखतीचा आत्मा!)",
+        body: "Selenium (Java) आणि Playwright (TypeScript) दोन्हीमध्ये <strong>OOPs (Object-Oriented Programming)</strong> वापरले जाते:<br>• <strong>Class & Object:</strong> Class म्हणजे घराचा नकाशा (Blueprint), आणि Object म्हणजे प्रत्यक्ष घर.<br>• <strong>Encapsulation:</strong> पेजचे Locators (<code>private</code>) आणि Methods एकाच Class मध्ये सुरक्षित ठेवणे (Page Object Model मध्ये वापरतात).<br>• <strong>Inheritance:</strong> <code>BaseTest</code> मधून ब्राउझर उघडण्याचा कोड सर्व टेस्ट क्लासेसमध्ये घेणे (<code>extends</code>).<br>• <strong>Polymorphism:</strong> एकाच नावाचे मेथड वेगवेगळ्या पॅरामीटर्ससह वापरणे (Method Overloading & Overriding)."
+      }
+    ],
+    codeTitle: "JavaScript (Playwright साठी) व Java (Selenium साठी) तुलना",
+    code: `// 1. JavaScript (Modern QA Standard - 2026)
+const products = ["Laptop", "Phone", "Watch"];
+for (const item of products) {
+  if (item === "Phone") {
+    console.log("Found target product: " + item);
+  }
+}
+
+// 2. Java OOPs Example (Selenium Framework)
+class BasePage {
+    public void openUrl(String url) {
+        System.out.println("Opening: " + url);
+    }
+}
+class LoginPage extends BasePage { // Inheritance
+    private String usernameId = "user-name"; // Encapsulation
+    public void login(String user) {
+        openUrl("https://saucedemo.com");
+        System.out.println("Typing user: " + user);
+    }
+}`,
+    practical: {
+      title: "इंडस्ट्री प्रॅक्टिकल २: कोड लॉजिक आणि OOPs सराव",
+      steps: [
+        "१ ते ५० मधील सर्व सम संख्या (Even Numbers) प्रिंट करणारा Loop लिहा.",
+        "एका Array मध्ये ५ बग्सचे स्टेटस ठेवा (['Open', 'Closed', 'Open', 'In Progress', 'Closed']) आणि किती बग्स अजून 'Open' आहेत ते मोजा.",
+        "BaseTest आणि LoginTest असे दोन Classes लिहून Inheritance दाखवा."
+      ]
+    },
+    quiz: [
+      {
+        q: "Page Object Model (POM) मध्ये वेबसाईटचे Locators 'private' ठेवण्यासाठी कोणती OOPs संकल्पना वापरतात?",
+        options: ["Polymorphism", "Encapsulation", "Abstraction", "Recursion"],
+        ans: 1,
+        exp: "अगदी बरोबर! डेटा आणि मेथड्स एकत्र सुरक्षित ठेवणे म्हणजे Encapsulation."
+      },
+      {
+        q: "BaseTest क्लासमधील setupBrowser() मेथड सर्व टेस्ट्समध्ये पुन्हा वापरण्यासाठी काय वापरतात?",
+        options: ["Inheritance (extends)", "Loop", "Array", "Switch Case"],
+        ans: 0,
+        exp: "बरोबर! Inheritance मुळे एका क्लासचे गुणधर्म दुसऱ्या क्लासमध्ये वापरता येतात."
+      }
+    ],
+    notesCheatsheet: [
+      "Variables: let/const (JS) | int, String, boolean (Java).",
+      "Array: एकापेक्षा जास्त व्हॅल्यूज ठेवण्यासाठी (index 0 पासून सुरू होतो).",
+      "OOPs 4 Pillars: Encapsulation (डेटा लपवणे), Inheritance (वारसा/पुन्हा वापर), Polymorphism (अनेक रूपे), Abstraction (फक्त गरजेचे दाखवणे)."
+    ]
+  },
+  {
+    id: 3,
+    days: "दिवस ९ - १३",
+    title: "Selenium WebDriver 4 + Java + TestNG",
+    subtitle: "Locators (XPath/CSS), Waits, POM Framework आणि Enterprise Automation",
+    badge: "एंटरप्राइज स्टँडर्ड",
+    summaryMr: "भारतातील मोठ्या IT कंपन्यांमध्ये (TCS, Infosys, Wipro, Accenture, Capgemini) आजही हजारो प्रोजेक्ट्स <strong>Selenium + Java + TestNG</strong> वर चालतात. त्यामुळे नोकरी मिळवण्यासाठी Selenium ची सखोल माहिती असणे अत्यंत गरजेचे आहे.",
+    concepts: [
+      {
+        heading: "१. Locators मास्टरी (XPath & CSS Selectors)",
+        body: "ब्राउझरला कोणते बटण दाबायचे हे सांगण्यासाठी <strong>Locators</strong> लागतात. प्राधान्यक्रम लक्षात ठेवा:<br><code>id</code> > <code>name</code> > <code>cssSelector</code> > <code>xpath</code>.<br><strong>Relative XPath:</strong> <code>//button[@id='submit-btn']</code> किंवा टेक्स्टवरून <code>//a[contains(text(),'Cart')]</code>. Absolute XPath (<code>/html/body/div[1]...</code>) कधीही वापरू नका कारण UI बदलल्यास तो तुटतो."
+      },
+      {
+        heading: "२. Waits (सिंक्रोनायझेशन - Flaky Tests टाळणे)",
+        body: "कधीकधी इंटरनेट स्लो असते आणि बटन २ सेकंद उशिरा लोड होते. जर <code>Thread.sleep(5000)</code> वापरले तर वेळ वाया जातो.<br>• <strong>Implicit Wait:</strong> संपूर्ण ड्रायव्हरसाठी ग्लोबल वेट.<br>• <strong>Explicit Wait (WebDriverWait):</strong> ठराविक एलिमेंट दिसेपर्यंत किंवा क्लिकेबल होईपर्यंतच थांबणे (सर्वोत्तम!)."
+      },
+      {
+        heading: "३. TestNG आणि Page Object Model (POM)",
+        body: "<strong>TestNG</strong> आपल्याला <code>@BeforeMethod</code>, <code>@Test</code>, <code>@AfterMethod</code>, <code>@DataProvider</code> आणि HTML Reports देते. <strong>POM</strong> मध्ये प्रत्येक वेबपेजसाठी वेगळा Java Class असतो ज्यामुळे कोड स्वच्छ आणि मेंटेन करण्यास सोपा राहतो."
+      }
+    ],
+    codeTitle: "Selenium 4 + Explicit Wait + TestNG उदाहरण",
+    code: `WebDriver driver = new ChromeDriver();
+driver.manage().window().maximize();
+driver.get("https://www.saucedemo.com/");
+
+// Explicit Wait - Best Practice
+WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+WebElement loginBtn = wait.until(
+    ExpectedConditions.elementToBeClickable(By.id("login-button"))
+);
+
+driver.findElement(By.cssSelector("#user-name")).sendKeys("standard_user");
+driver.findElement(By.xpath("//input[@type='password']")).sendKeys("secret_sauce");
+loginBtn.click();
+
+// TestNG Assertion
+String actualUrl = driver.getCurrentUrl();
+Assert.assertTrue(actualUrl.contains("inventory.html"), "Login Failed!");
+driver.quit();`,
+    practical: {
+      title: "इंडस्ट्री प्रॅक्टिकल ३: XPath तयार करा आणि Login Automate करा",
+      steps: [
+        "वर दिलेल्या 'प्रॅक्टिस लॅब' टॅबमधील Live Locator Tester मध्ये जाऊन किमान ५ वेगवेगळे XPath आणि CSS Selectors टेस्ट करा.",
+        "Selenium मध्ये Dropdown (Select class), Alert (driver.switchTo().alert()) आणि Window Handle कसे वापरतात याचा कोड लिहा.",
+        "TestNG मध्ये priority आणि dependsOnMethods चा वापर करून Cart Flow लिहा."
+      ]
+    },
+    quiz: [
+      {
+        q: "Selenium मध्ये ठराविक बटण क्लिकेबल होईपर्यंत वाट पाहण्यासाठी कोणता Wait सर्वोत्तम आहे?",
+        options: ["Thread.sleep()", "Explicit Wait (WebDriverWait)", "Implicit Wait", "Static Wait"],
+        ans: 1,
+        exp: "बरोबर! WebDriverWait एलिमेंट तयार होताच लगेच पुढे जातो, त्यामुळे वेळ वाचतो आणि टेस्ट स्थिर राहते."
+      },
+      {
+        q: "टेस्ट केस पास झाली की नाही हे तपासण्यासाठी TestNG मध्ये काय वापरतात?",
+        options: ["System.out.println", "Assert (Assertions)", "Scanner", "Try-Catch"],
+        ans: 1,
+        exp: "अगदी बरोबर! Assert.assertEquals किंवा Assert.assertTrue ने टेस्ट Pass/Fail ठरते."
+      }
+    ],
+    notesCheatsheet: [
+      "Locators: By.id, By.name, By.cssSelector ('#id', '.class'), By.xpath ('//tag[@attr=\"val\"]').",
+      "Relative XPath ('//') वापरा; Absolute XPath ('/html/...') टाळा.",
+      "Explicit Wait: WebDriverWait + ExpectedConditions.",
+      "TestNG Annotations क्रम: @BeforeSuite -> @BeforeTest -> @BeforeClass -> @BeforeMethod -> @Test -> @AfterMethod."
+    ]
+  },
+  {
+    id: 4,
+    days: "दिवस १४ - १८",
+    title: "Playwright (२०२६ चा नंबर १ मॉडर्न ऑटोमेशन टूल)",
+    subtitle: "Auto-Waiting, Modern Locators, Codegen, Trace Viewer & Parallel Testing",
+    badge: "२०२६ टॉप डिमांड",
+    summaryMr: "२०२६ मध्ये नवीन प्रोजेक्ट्स आणि हाय-पॅकेज स्टार्टअप्समध्ये <strong>Microsoft Playwright</strong> सर्वात वेगाने वापरला जाणारा टूल आहे. यात Browser Driver डाउनलोड करावा लागत नाही, Auto-waiting अंगभूत असते आणि Chromium, Firefox, WebKit (Safari) तिन्ही चालतात!",
+    concepts: [
+      {
+        heading: "१. Playwright का वेगळा आणि फास्ट आहे?",
+        body: "Selenium प्रत्येक कमांडसाठी HTTP विनंती पाठवतो, तर Playwright थेट <strong>WebSocket (CDP)</strong> द्वारे ब्राउझरशी बोलतो. त्यामुळे तो ३ ते ५ पट वेगवान आहे.<br>• <strong>Auto-waiting:</strong> Playwright प्रत्येक क्लिकपूर्वी बटण दिसते का, स्थिर आहे का आणि क्लिकेबल आहे का हे आपोआप तपासतो — वेगळे Explicit Wait लिहिण्याची गरज जवळपास नसते!"
+      },
+      {
+        heading: "२. २०२६ चे User-Facing Locators",
+        body: "Playwright म्हणतो XPath ऐवजी युजरला जे दिसते त्यावरून टेस्ट करा:<br><code>page.getByRole('button', { name: 'Submit' })</code><br><code>page.getByPlaceholder('Enter email')</code><br><code>page.getByText('Order Placed')</code><br><code>page.getByTestId('checkout-btn')</code>"
+      },
+      {
+        heading: "३. Codegen व Trace Viewer (जादूई फीचर्स!)",
+        body: "<strong>Codegen:</strong> <code>npx playwright codegen https://demo.site</code> रन केल्यास तुम्ही जसे क्लिक कराल तसा कोड आपोआप तयार होतो!<br><strong>Trace Viewer:</strong> टेस्ट फेल का झाली हे पाहण्यासाठी व्हिडिओ, प्रत्येक स्टेपचा स्क्रीनशॉट, DOM Snapshot आणि Network Logs एकाच टाइमलाइनवर दिसतात."
+      }
+    ],
+    codeTitle: "Playwright TypeScript / JS E2E Test + Assertions",
+    code: `import { test, expect } from '@playwright/test';
+
+test('E-Commerce Checkout Flow', async ({ page }) => {
+  await page.goto('https://www.saucedemo.com/');
+
+  // Modern User-Facing Locators
+  await page.getByPlaceholder('Username').fill('standard_user');
+  await page.getByPlaceholder('Password').fill('secret_sauce');
+  await page.getByRole('button', { name: 'Login' }).click();
+
+  // Auto-retrying Web-First Assertion
+  await expect(page).toHaveURL(/inventory.html/);
+  await expect(page.getByText('Products')).toBeVisible();
+
+  // Add item to cart
+  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
+  await expect(page.locator('.shopping_cart_badge')).toHaveText('1');
+});`,
+    practical: {
+      title: "इंडस्ट्री प्रॅक्टिकल ४: Playwright स्क्रिप्ट आणि Trace Debugging",
+      steps: [
+        "Playwright मध्ये <code>async / await</code> का वापरतात हे समजून घ्या (प्रत्येक ब्राउझर अ‍ॅक्शन Promise रिटर्न करते).",
+        "Page Object Model (POM) वापरून LoginPage.js आणि CartPage.js तयार करा.",
+        "<code>npx playwright test --ui</code> आणि Trace Viewer मध्ये Network tab कसा तपासतात ते अभ्यासा."
+      ]
+    },
+    quiz: [
+      {
+        q: "Playwright मध्ये एलिमेंट दिसण्यापूर्वी टेस्ट फेल होणे टाळण्यासाठी कोणते बिल्ट-इन फीचर असते?",
+        options: ["Thread.sleep", "Auto-waiting", "Manual Refresh", "WebDriverManager"],
+        ans: 1,
+        exp: "बरोबर! Playwright मध्ये Auto-waiting बिल्ट-इन असल्यामुळे Flaky tests खूप कमी होतात."
+      },
+      {
+        q: "फेल झालेल्या Playwright टेस्टचा स्टेप-बाय-स्टेप स्क्रीनशॉट, DOM आणि Network लॉग पाहण्यासाठी काय वापरतात?",
+        options: ["Trace Viewer", "Notepad", "Task Manager", "Maven"],
+        ans: 0,
+        exp: "अगदी बरोबर! Trace Viewer हे Playwright चे सर्वात पॉवरफुल डिबगिंग टूल आहे."
+      }
+    ],
+    notesCheatsheet: [
+      "Playwright WebSocket वर चालतो -> अतिशय वेगवान आणि तिन्ही इंजिन्स (Chromium, Firefox, WebKit) सपोर्ट करतो.",
+      "सर्वोत्तम Locators: getByRole(), getByLabel(), getByPlaceholder(), getByText(), getByTestId().",
+      "महत्त्वाच्या कमांड्स: npx playwright test | npx playwright codegen | npx playwright show-report.",
+      "Web-First Assertions: await expect(locator).toBeVisible() — हे आपोआप retry करते."
+    ]
+  },
+  {
+    id: 5,
+    days: "दिवस १९ - २१",
+    title: "API Testing (Postman + Playwright API + REST Assured)",
+    subtitle: "HTTP Methods, Status Codes, JSON Validation आणि API Automation",
+    badge: "बॅकएंड QA",
+    summaryMr: "फक्त UI टेस्टिंग येणे २०२६ मध्ये पुरेसे नाही. UI लोड होण्याआधीच डेटा सर्व्हरवरून येतो — यालाच <strong>API (Application Programming Interface)</strong> म्हणतात. API टेस्टिंग वेगवान असते आणि प्रत्येक मुलाखतीत यावर प्रश्न विचारले जातात.",
+    concepts: [
+      {
+        heading: "१. API म्हणजे काय? (सोपे रेस्टॉरंट उदाहरण)",
+        body: "तुम्ही (Client/UI) रेस्टॉरंटमध्ये बसला आहात, किचन म्हणजे Server/Database. तुमची ऑर्डर किचनपर्यंत नेणारा आणि जेवण परत आणणारा <strong>वेटर म्हणजेच API</strong>!"
+      },
+      {
+        heading: "२. मुख्य HTTP Methods (CRUD)",
+        body: "• <strong>GET:</strong> सर्व्हरवरून डेटा मागवणे (Read).<br>• <strong>POST:</strong> नवीन डेटा तयार करणे (Create - उदा. नवीन युजर रजिस्टर करणे).<br>• <strong>PUT / PATCH:</strong> जुना डेटा अपडेट करणे (PUT = पूर्ण रेकॉर्ड, PATCH = फक्त एक फील्ड).<br>• <strong>DELETE:</strong> डेटा डिलीट करणे."
+      },
+      {
+        heading: "३. HTTP Status Codes (तोंडपाठ ठेवा!)",
+        body: "• <strong>200 OK:</strong> यशस्वी GET/PUT.<br>• <strong>201 Created:</strong> नवीन डेटा तयार झाला (POST).<br>• <strong>400 Bad Request:</strong> चुकीचा डेटा पाठवला.<br>• <strong>401 Unauthorized:</strong> Login/Token नाही.<br>• <strong>403 Forbidden:</strong> परवानगी नाही.<br>• <strong>404 Not Found:</strong> URL किंवा डेटा सापडला नाही.<br>• <strong>500 Internal Server Error:</strong> सर्व्हरमध्ये बग/क्रॅश!"
+      }
+    ],
+    codeTitle: "Playwright Built-in API Testing (वेगळ्या टूलशिवाय API + UI एकत्र)",
+    code: `import { test, expect } from '@playwright/test';
+
+test('API: Create and Verify User', async ({ request }) => {
+  // 1. POST Request
+  const response = await request.post('https://reqres.in/api/users', {
+    data: { name: 'Gajanan', job: 'Automation QA' }
+  });
+
+  // 2. Status Code & Response Time Check
+  expect(response.status()).toBe(201);
+
+  // 3. JSON Body Validation
+  const body = await response.json();
+  expect(body.name).toBe('Gajanan');
+  expect(body.id).toBeTruthy();
+});`,
+    practical: {
+      title: "इंडस्ट्री प्रॅक्टिकल ५: API Request Simulator वर सराव",
+      steps: [
+        "वरील 'प्रॅक्टिस लॅब' टॅबमधील API Simulator मध्ये जा.",
+        "GET /users, POST /users आणि चुकीच्या डेटासह 400/404 रिस्पॉन्स तपासा.",
+        "Postman मध्ये Environment Variables ({{baseUrl}}, {{token}}) कसे सेट करतात ते शिका."
+      ]
+    },
+    quiz: [
+      {
+        q: "जर तुम्ही लॉगिन टोकनशिवाय सुरक्षित API ला विनंती पाठवली तर कोणता Status Code येतो?",
+        options: ["200 OK", "201 Created", "401 Unauthorized", "500 Internal Server Error"],
+        ans: 2,
+        exp: "बरोबर! 401 Unauthorized म्हणजे ओळख/टोकन तपासणी अयशस्वी झाली."
+      },
+      {
+        q: "नवीन डेटाबेस रेकॉर्ड तयार केल्यावर कोणता Status Code अपेक्षित असतो?",
+        options: ["201 Created", "404 Not Found", "204 No Content", "302 Found"],
+        ans: 0,
+        exp: "अगदी बरोबर! POST विनंती यशस्वी होऊन नवीन संसाधन तयार झाल्यावर 201 Created मिळतो."
+      }
+    ],
+    notesCheatsheet: [
+      "HTTP Methods: GET (वाचा), POST (तयार करा), PUT (पूर्ण अपडेट), PATCH (अंशतः अपडेट), DELETE (हटवा).",
+      "2xx = Success (200, 201, 204) | 4xx = Client Error (400, 401, 403, 404) | 5xx = Server Error (500, 502, 503).",
+      "Payload = पाठवलेला JSON डेटा; Headers = Content-Type, Authorization (Bearer Token)."
+    ]
+  },
+  {
+    id: 6,
+    days: "दिवस २२ - २४",
+    title: "Git, GitHub, CI/CD (GitHub Actions) आणि SQL",
+    subtitle: "टीमसोबत कोड शेअर करणे, ऑटोमॅटिक टेस्ट रन्स आणि डेटाबेस व्हेरिफिकेशन",
+    badge: "DevOps & DB",
+    summaryMr: "कंपनीत तुम्ही एकटे काम करत नाही. तुमचा टेस्ट कोड <strong>GitHub</strong> वर ठेवला जातो, आणि डेव्हलपरने नवीन कोड टाकला की <strong>GitHub Actions / Jenkins</strong> द्वारे तुमच्या टेस्ट्स आपोआप रन होतात. तसेच डेटाबेसमध्ये डेटा बरोबर सेव्ह झाला का हे तपासण्यासाठी <strong>SQL</strong> लागते.",
+    concepts: [
+      {
+        heading: "१. Git आणि GitHub च्या रोजच्या कमांड्स",
+        body: "<code>git clone &lt;url&gt;</code> (प्रोजेक्ट डाउनलोड) → <code>git checkout -b feature/login-tests</code> (नवीन ब्रांच) → <code>git add .</code> → <code>git commit -m \"Added login tests\"</code> → <code>git push origin feature/login-tests</code> → GitHub वर <strong>Pull Request (PR)</strong>."
+      },
+      {
+        heading: "२. CI/CD Pipeline (GitHub Actions / Jenkins)",
+        body: "<strong>CI (Continuous Integration):</strong> प्रत्येक Pull Request वर टेस्ट्स आपोआप चालवणे आणि रिपोर्ट जनरेट करणे. यामुळे बग्स प्रॉडक्शनमध्ये जाण्यापूर्वीच पकडले जातात."
+      },
+      {
+        heading: "३. QA साठी महत्त्वाचे SQL Queries",
+        body: "UI वर ऑर्डर दिसतेय, पण डेटाबेसमध्ये रक्कम बरोबर गेली का? हे तपासण्यासाठी:<br><code>SELECT * FROM orders WHERE user_id = 101;</code><br><code>SELECT COUNT(*) FROM users WHERE status = 'ACTIVE';</code><br><code>INNER JOIN</code> वापरून दोन टेबल्स (Users आणि Orders) जोडणे."
+      }
+    ],
+    codeTitle: "GitHub Actions Workflow (.github/workflows/playwright.yml)",
+    code: `name: Playwright Automated Tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm ci && npx playwright install --with-deps
+      - name: Run Playwright tests
+        run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/`,
+    practical: {
+      title: "इंडस्ट्री प्रॅक्टिकल ६: तुमचा GitHub QA Portfolio तयार करा",
+      steps: [
+        "तुमचे GitHub अकाउंट तयार करा आणि त्यात या कोर्सचे अ‍ॅप (index.html) अपलोड करून GitHub Pages चालू करा.",
+        "आणखी एक Repo बनवा ज्यात तुमचा Playwright किंवा Selenium चा सराव कोड असेल आणि त्यात वरील YAML फाईल ठेवा.",
+        "SELECT, WHERE, ORDER BY आणि INNER JOIN च्या ५ SQL क्वेरीज सराव करा."
+      ]
+    },
+    quiz: [
+      {
+        q: "नवीन टेस्ट स्क्रिप्ट लिहिण्यासाठी मुख्य 'main' ब्रांच सुरक्षित ठेवून वेगळी ब्रांच तयार करण्याची Git कमांड कोणती?",
+        options: ["git push -f", "git checkout -b branch-name", "git delete main", "git status"],
+        ans: 1,
+        exp: "बरोबर! git checkout -b ने नवीन ब्रांच तयार होते आणि आपण तिच्यावर स्विच होतो."
+      },
+      {
+        q: "GitHub Actions मध्ये डेव्हलपरने कोड Push करताच टेस्ट्स आपोआप चालतात, या प्रक्रियेला काय म्हणतात?",
+        options: ["Manual Testing", "CI (Continuous Integration)", "Waterfall Model", "Unit Debugging"],
+        ans: 1,
+        exp: "अगदी बरोबर! यालाच Continuous Integration (CI) म्हणतात."
+      }
+    ],
+    notesCheatsheet: [
+      "Git Flow: clone -> branch -> add -> commit -> push -> Pull Request (PR).",
+      "CI/CD Tools: GitHub Actions (आधुनिक YAML), Jenkins (एंटरप्राइज).",
+      "SQL Basics: SELECT col FROM table WHERE condition ORDER BY col DESC;",
+      "Aggregate Functions: COUNT(), SUM(), AVG(), MAX(), MIN() + GROUP BY."
+    ]
+  },
+  {
+    id: 7,
+    days: "दिवस २५ - २७",
+    title: "२०२६ चे AI Testing Tools, Appium व Cloud Grid",
+    subtitle: "Playwright MCP, AI Test Agents, Self-Healing Locators आणि Mobile QA",
+    badge: "२०२६ फ्युचर रेडी",
+    summaryMr: "२०२६ मध्ये फक्त जुन्या पद्धतीने टेस्ट्स लिहिणाऱ्यांपेक्षा <strong>AI टूल्स वापरून १० पट वेगाने काम करणाऱ्या QA Engineers</strong> ला जास्त पगार आणि संधी मिळतात. या चॅप्टरमध्ये आपण Playwright MCP, Copilot आणि Mobile/Cloud टेस्टिंग शिकू.",
+    concepts: [
+      {
+        heading: "१. Playwright MCP आणि AI Test Agents (२०२६ ट्रेंड)",
+        body: "<strong>MCP (Model Context Protocol)</strong> मुळे AI एजंट्स (जसे की <code>microsoft/playwright-mcp</code>) थेट ब्राउझर उघडून पेजचा Accessibility Tree वाचतात, टेस्ट केसेस सुचवतात आणि ऑटोमॅटिक स्क्रिप्ट्स तयार करतात. त्यामुळे टेस्ट मेंटेनन्सचा वेळ ७०% कमी होतो."
+      },
+      {
+        heading: "२. GitHub Copilot व Self-Healing Locators",
+        body: "VS Code मध्ये Copilot वापरून तुम्ही इंग्रजी/मराठीत कमेंट लिहून Playwright टेस्ट जनरेट करू शकता. तसेच <strong>BrowserStack / TestMu AI / Mabl</strong> सारखे प्लॅटफॉर्म बटणाचा ID बदलला तरी AI ने त्याला ओळखतात (Self-Healing)."
+      },
+      {
+        heading: "३. Appium (Mobile Testing) आणि BrowserStack",
+        body: "मोबाईल अ‍ॅप्स (Android & iOS) ऑटोमेट करण्यासाठी <strong>Appium</strong> हे स्टँडर्ड टूल आहे (हे Selenium सारख्याच WebDriver प्रोटोकॉलवर चालते). आणि ३०००+ रिअल मोबाईल डिव्हाइसेसवर टेस्ट चालवण्यासाठी <strong>BrowserStack</strong> सारखे Cloud Grid वापरतात."
+      }
+    ],
+    codeTitle: "AI Prompt + Playwright MCP द्वारे Test Case Generation उदाहरण",
+    code: `// VS Code Copilot / AI Agent ला दिलेला Prompt:
+// "Write a Playwright test using POM to verify coupon code 'SAVE20'
+//  applies 20% discount on cart total and handles invalid coupon error."
+
+test('Verify Coupon Code Discount', async ({ page }) => {
+  await page.goto('/cart');
+  await page.getByPlaceholder('Promo code').fill('SAVE20');
+  await page.getByRole('button', { name: 'Apply' }).click();
+
+  await expect(page.getByTestId('discount-amount')).toContainText('20%');
+  await expect(page.getByText('Coupon applied!')).toBeVisible();
+});`,
+    practical: {
+      title: "इंडस्ट्री प्रॅक्टिकल ७: AI सोबत टेस्टिंग वेगवान करा",
+      steps: [
+        "कोणत्याही AI असिस्टंटला एका E-Commerce Checkout पेजचे Edge Cases (उदा. नेट बंद पडणे, पेमेंट फेल होणे, कूपन एक्सपायर होणे) विचारा आणि त्यातून Test Cases बनवा.",
+        "Appium आणि Playwright मधील आर्किटेक्चरचा फरक स्वतःच्या नोट्समध्ये लिहा.",
+        "Cross-browser matrix (Chrome, Firefox, Safari + Mobile View) का महत्त्वाचे असते हे समजून घ्या."
+      ]
+    },
+    quiz: [
+      {
+        q: "UI मधील बटणाचा ID बदलला तरी AI च्या मदतीने टेस्ट फेल न होता नवीन लोकेटर शोधण्याच्या तंत्राला काय म्हणतात?",
+        options: ["Hardcoding", "Self-Healing Locators", "Manual Pause", "Smoke Testing"],
+        ans: 1,
+        exp: "बरोबर! Self-Healing Locators मुळे UI मधल्या छोट्या बदलांनी टेस्ट्स तुटत नाहीत."
+      },
+      {
+        q: "Android आणि iOS दोन्ही मोबाईल अ‍ॅप्स एकाच कोडने ऑटोमेट करण्यासाठी कोणते ओपन-सोर्स टूल स्टँडर्ड आहे?",
+        options: ["Postman", "Appium", "Jenkins", "SQL"],
+        ans: 1,
+        exp: "अगदी बरोबर! Appium हे क्रॉस-प्लॅटफॉर्म मोबाईल ऑटोमेशनचे स्टँडर्ड टूल आहे."
+      }
+    ],
+    notesCheatsheet: [
+      "Playwright MCP: AI एजंट्सना ब्राउझर कंट्रोल व टेस्टिंग करण्याची परवानगी देणारा २०२६ चा प्रोटोकॉल.",
+      "Self-Healing: लोकेटर तुटल्यास AI पर्यायी लोकेटर वापरून टेस्ट पुढे नेतो.",
+      "Appium = Mobile (Android/iOS) | BrowserStack = Real Cloud Devices | k6 = Performance Testing."
+    ]
+  },
+  {
+    id: 8,
+    days: "दिवस २८ - ३०",
+    title: "कॅपस्टोन प्रोजेक्ट्स व सखोल मुलाखत तयारी",
+    subtitle: "पोर्टफोलिओ प्रोजेक्ट्स, Non-IT Resume स्टोरी आणि मॉक इंटरव्ह्यू",
+    badge: "जॉब रेडी (Job Ready)",
+    summaryMr: "अभिनंदन! तुम्ही आता ३० दिवसांच्या अंतिम टप्प्यावर आहात. नोकरी मिळवण्यासाठी फक्त ज्ञान असून चालत नाही — ते <strong>GitHub प्रोजेक्ट्स, Resume आणि Interview</strong> मध्ये आत्मविश्वासाने मांडता आले पाहिजे.",
+    concepts: [
+      {
+        heading: "१. Non-IT ते Automation QA स्टोरी कशी सांगायची?",
+        body: "मुलाखतीत विचारतात: <em>'तुम्ही Non-IT मधून QA मध्ये का येत आहात?'</em><br><strong>तुमचे उत्तर असे असावे:</strong> माझी पूर्वीची पार्श्वभूमी (उदा. Design/Operations) मला <strong>बारकावे शोधणे (Attention to Detail) आणि युजरचा दृष्टिकोन</strong> शिकवून गेली. मला तंत्रज्ञानाची आवड आहे, म्हणून मी गेल्या काही महिन्यांत Manual Testing, Java/JS, Playwright, Selenium, API Testing आणि CI/CD वर रिअल प्रोजेक्ट्स केले आहेत जे माझ्या GitHub वर लाईव्ह आहेत."
+      },
+      {
+        heading: "२. ३ मस्ट-हॅव GitHub प्रोजेक्ट्स",
+        body: "तुमच्या Resume मध्ये किमान २-३ प्रोजेक्ट्स असावेत: (१) E-Commerce Playwright + POM + GitHub Actions प्रोजेक्ट, (२) REST API Automation Suite, (३) Selenium + TestNG Data-Driven Framework. हे तिन्ही पूर्ण करण्यासाठी '🚀 प्रोजेक्ट्स' टॅब वापरा."
+      },
+      {
+        heading: "३. शेवटच्या ३ दिवसांचा जॉब अ‍ॅप्लिकेशन प्लॅन",
+        body: "Naukri, LinkedIn आणि Wellfound वर प्रोफाइल अपडेट करा. टायटलमध्ये <strong>'QA Engineer | Playwright | Selenium | API Testing | CI/CD'</strong> असे कीवर्ड्स वापरा. दररोज किमान १५-२० नोकऱ्यांना कस्टमाइज्ड Resume ने अप्लाय करा."
+      }
+    ],
+    codeTitle: "Resume Summary (Non-IT to Automation QA - Copy Ready)",
+    code: `Detail-oriented Automation QA Engineer with hands-on experience in
+End-to-End Web Automation (Playwright, Selenium WebDriver),
+API Testing (Postman, Playwright API), and CI/CD (GitHub Actions).
+Strong foundation in STLC, Agile/Jira, SQL, and Page Object Model (POM).
+Proven ability to catch critical UI/UX & functional defects early,
+backed by live automation frameworks hosted on GitHub.`,
+    practical: {
+      title: "इंडस्ट्री प्रॅक्टिकल ८: फायनल जॉब-रेडीनेस चेकलिस्ट",
+      steps: [
+        "'🚀 प्रोजेक्ट्स' टॅबमधील तिन्ही प्रोजेक्ट्सचे टप्पे पूर्ण करून तुमचा GitHub README तयार करा.",
+        "'🎯 मुलाखत तयारी' टॅबमधील सर्व ४०+ प्रश्न वाचा आणि Flashcard मोडमध्ये सराव करा.",
+        "तुमचा स्वतःचा २ मिनिटांचा Self-Introduction स्क्रिप्ट तयार करून मोठ्याने सराव करा."
+      ]
+    },
+    quiz: [
+      {
+        q: "Non-IT बॅकग्राऊंडबद्दल मुलाखतीत विचारल्यास सर्वात प्रभावी दृष्टिकोन कोणता?",
+        options: ["माझ्या जुन्या कामाचा काहीच उपयोग नाही असे सांगणे", "जुन्या अनुभवातील Attention to Detail व User Empathy ही QA मधील ताकद म्हणून मांडणे", "कोडिंग येत नाही असे सांगणे", "प्रश्न टाळणे"],
+        ans: 1,
+        exp: "अगदी बरोबर! तुमची Non-IT पार्श्वभूमी ही युजर सायकॉलॉजी आणि बारकावे समजण्यासाठी प्लस पॉइंट आहे."
+      }
+    ],
+    notesCheatsheet: [
+      "Resume Keywords: Playwright, Selenium 4, Java/TypeScript, TestNG, POM, REST API, Postman, Git, GitHub Actions, SQL, Jira, Agile.",
+      "Interview Golden Rule: फक्त 'हो/नाही' उत्तर देऊ नका — नेहमी उदाहरण (Example) देऊन समजावून सांगा.",
+      "GitHub वर स्वच्छ README.md, Screenshots आणि CI Badge लावायला विसरू नका."
+    ]
+  }
+];
+
+// ============================================================
+// 2. INDUSTRY PROJECTS DATA
+// ============================================================
+const PROJECTS = [
+  {
+    id: "proj_ecom",
+    title: "प्रोजेक्ट १: E-Commerce End-to-End Automation (Playwright + POM)",
+    level: "महत्त्वाचा पोर्टफोलिओ प्रोजेक्ट",
+    tools: ["Playwright", "JavaScript/TS", "Page Object Model", "HTML Report"],
+    desc: "Saucedemo.com किंवा DemoBlaze वर Login, Product Filter, Add to Cart आणि Checkout चा संपूर्ण ऑटोमेशन फ्रेमवर्क तयार करा.",
+    tasks: [
+      "प्रोजेक्ट फोल्डर तयार करून `npm init playwright@latest` सेटअप करा.",
+      "`pages/LoginPage.js`, `pages/InventoryPage.js`, आणि `pages/CartPage.js` असे Page Object मॉडेल्स बनवा.",
+      "Valid व Invalid Login साठी Data-Driven टेस्ट्स लिहा.",
+      "Product Sort (Low to High Price) बरोबर काम करते का ते Assert करा.",
+      "Checkout पूर्ण झाल्यावर 'Thank you for your order!' मेसेज व्हेरिफाय करा आणि Trace Viewer रिपोर्ट सेव्ह करा."
+    ]
+  },
+  {
+    id: "proj_api",
+    title: "प्रोजेक्ट २: REST API Automation & Contract Validation Suite",
+    level: "बॅकएंड QA प्रोजेक्ट",
+    tools: ["Postman", "Playwright API", "JSON Schema", "Assertions"],
+    desc: "ReqRes.in किंवा Restful-Booker वर CRUD ऑपरेशन्स (Create, Read, Update, Delete) आणि Auth Token चे ऑटोमेशन करा.",
+    tasks: [
+      "POST `/auth` ने Login Token जनरेट करून तो पुढच्या सर्व रिक्वेस्टमध्ये पास करा (API Chaining).",
+      "GET `/users` मधून Status Code 200, Response Time < 1000ms आणि JSON डेटा तपासा.",
+      "PUT/PATCH ने युजरचे नाव अपडेट करून ते डेटाबेस/GET मध्ये बदलले का ते तपासा.",
+      "Invalid Token पाठवून 401/403 Negative Test Case पास करा.",
+      "संपूर्ण Postman Collection एक्सपोर्ट करून GitHub वर अपलोड करा."
+    ]
+  },
+  {
+    id: "proj_cicd",
+    title: "प्रोजेक्ट ३: GitHub Actions CI/CD + Auto Reporting Pipeline",
+    level: "२०२६ इंडस्ट्री रेडी",
+    tools: ["Git", "GitHub Actions", "YAML", "Parallel Execution"],
+    desc: "तुमचा वरील प्रोजेक्ट GitHub वर टाका आणि प्रत्येक कोड पुशवर टेस्ट्स आपोआप क्लाउडवर चालवून रिपोर्ट तयार करा.",
+    tasks: [
+      "`.github/workflows/qa-pipeline.yml` फाईल तयार करा.",
+      "Chromium आणि Firefox अशा दोन्ही ब्राउझरवर Parallel टेस्टिंग कॉन्फिगर करा.",
+      "टेस्ट फेल झाल्यास Screenshot आणि Trace फाईल Artifacts मध्ये अपलोड होण्याचे नियम लिहा.",
+      "GitHub README.md मध्ये प्रोजेक्टचे वर्णन, फोल्डर स्ट्रक्चर आणि CI Status Badge लावा."
+    ]
+  }
+];
+
+// ============================================================
+// 3. INTERVIEW Q&A BANK (Marathi Explanation + English Answer)
+// ============================================================
+const INTERVIEW_QA = [
+  { cat: "Manual & Agile", q: "Smoke Testing आणि Sanity Testing मध्ये काय फरक आहे?", a_mr: "Smoke Testing म्हणजे बिल्ड स्थिर आहे का हे तपासण्यासाठी सर्व मुख्य फीचर्स वरवर तपासणे (Build Verification). Sanity Testing म्हणजे एखाद्या ठराविक बग फिक्सनंतर तो भाग नीट चालतोय का हे सखोल तपासणे.", a_en: "Smoke testing verifies the critical end-to-end flows of a new build to ensure stability, whereas Sanity testing is a narrow, deep check performed after minor bug fixes or changes." },
+  { cat: "Manual & Agile", q: "Severity आणि Priority म्हणजे काय? उदाहरण द्या.", a_mr: "Severity म्हणजे बगमुळे सिस्टमचे किती मोठे तांत्रिक नुकसान होते (QA ठरवतो). Priority म्हणजे बग किती लवकर फिक्स करायचा आहे (Product Manager ठरवतो). उदाहरण: होमपेजवर लोगोचे नाव चुकणे = Low Severity, High Priority.", a_en: "Severity measures the technical impact of a defect on the application, while Priority defines how urgently it needs to be fixed from a business standpoint." },
+  { cat: "Manual & Agile", q: "Verification आणि Validation मध्ये काय फरक आहे?", a_mr: "Verification म्हणजे आपण प्रॉडक्ट बरोबर बनवत आहोत का (Reviews, Walkthroughs - Static Testing). Validation म्हणजे आपण बरोबर प्रॉडक्ट बनवले आहे का (प्रत्यक्ष अ‍ॅप रन करून टेस्टिंग - Dynamic Testing).", a_en: "Verification checks documents/designs without executing code ('Are we building the product right?'), while Validation tests the actual working software ('Are we building the right product?')." },
+  { cat: "Manual & Agile", q: "Bug Life Cycle (Defect Life Cycle) समजावून सांगा.", a_mr: "New → Assigned → Open → Fixed → Retest → Verified → Closed. जर बग अजूनही येत असेल तर Reopened, आणि बग नसेल तर Rejected/Duplicate.", a_en: "A defect moves through New, Assigned, Open, Fixed, Pending Retest, Retest, and Closed (or Reopened if it still fails)." },
+  { cat: "Java & JS", q: "Encapsulation आणि Abstraction मध्ये काय फरक आहे?", a_mr: "Encapsulation म्हणजे डेटा (Variables) आणि कोड एका युनिटमध्ये बांधून सुरक्षित ठेवणे (private + getter/setter). Abstraction म्हणजे आतील गुंतागुंत लपवून फक्त आवश्यक इंटरफेस दाखवणे.", a_en: "Encapsulation binds data and methods together with access control (data hiding), whereas Abstraction hides implementation complexity and exposes only essential behavior." },
+  { cat: "Java & JS", q: "Method Overloading vs Method Overriding?", a_mr: "एकाच क्लासमध्ये एकाच नावाचे पण वेगवेगळे पॅरामीटर्स असलेले मेथड्स म्हणजे Overloading (Compile-time). चाइल्ड क्लासमध्ये पॅरेंट क्लासच्या मेथडची अंमलबजावणी बदलणे म्हणजे Overriding (Run-time).", a_en: "Overloading occurs within the same class with different parameter lists; Overriding occurs in a subclass redefining a parent class method with the same signature." },
+  { cat: "Java & JS", q: "JavaScript मध्ये async आणि await का वापरतात?", a_mr: "ब्राउझरमधील क्लिक किंवा API कॉलला वेळ लागतो (Asynchronous). पुढची ओळ आधीच रन होऊ नये म्हणून आपण await वापरतो, ज्यामुळे कोड एकामागोमाग एक (Synchronous सारखा) चालतो.", a_en: "async/await handles Promises cleanly so asynchronous browser or API actions complete before the next test step executes." },
+  { cat: "Selenium", q: "driver.close() आणि driver.quit() मध्ये काय फरक आहे?", a_mr: "driver.close() फक्त सध्याचा अ‍ॅक्टिव्ह ब्राउझर टॅब बंद करतो. driver.quit() संपूर्ण ब्राउझरचे सर्व टॅब्स बंद करून WebDriver सेशन पूर्णपणे संपवतो.", a_en: "driver.close() closes only the current browser window/tab, whereas driver.quit() closes all windows and terminates the WebDriver session." },
+  { cat: "Selenium", q: "StaleElementReferenceException कधी येतो आणि कसा सोडवायचा?", a_mr: "जेव्हा एलिमेंट शोधल्यानंतर पेज रिफ्रेश किंवा DOM अपडेट होतो, तेव्हा जुना रेफरन्स चालत नाही. सोडवण्यासाठी एलिमेंट पुन्हा locate करा किंवा Explicit Wait वापरा.", a_en: "It occurs when the DOM updates after an element was located. Re-locating the element or wrapping the action in an Explicit Wait resolves it." },
+  { cat: "Selenium", q: "Implicit Wait आणि Explicit Wait मध्ये काय फरक आहे?", a_mr: "Implicit Wait संपूर्ण सेशनसाठी ग्लोबल असतो आणि फक्त एलिमेंट सापडेपर्यंत थांबतो. Explicit Wait (WebDriverWait) ठराविक एलिमेंट आणि अटीसाठी (उदा. elementToBeClickable) वापरला जातो.", a_en: "Implicit wait applies globally for element presence, while Explicit wait waits dynamically for a specific condition on a targeted element." },
+  { cat: "Selenium", q: "Page Object Model (POM) वापरण्याचे फायदे काय?", a_mr: "कोडची पुनरावृत्ती टळते, UI बदलल्यास फक्त एकाच Page Class मध्ये बदल करावा लागतो, आणि टेस्ट केसेस वाचायला खूप सोप्या होतात.", a_en: "POM improves maintainability, reduces code duplication, and separates page locators from test logic." },
+  { cat: "Playwright", q: "Playwright हा Selenium पेक्षा वेगवान का आहे?", a_mr: "Selenium प्रत्येक कमांडसाठी HTTP कॉल करतो, तर Playwright थेट WebSocket (CDP) द्वारे ब्राउझरशी कनेक्ट असतो आणि त्यात Auto-waiting बिल्ट-इन आहे.", a_en: "Playwright communicates over a persistent WebSocket connection rather than per-command HTTP requests, and has built-in auto-waiting." },
+  { cat: "Playwright", q: "Playwright मध्ये Soft Assertions म्हणजे काय?", a_mr: "साधारण expect() फेल झाल्यास टेस्ट तिथेच थांबते. पण expect.soft() वापरल्यास एक चेक फेल झाला तरी टेस्ट पुढचे चेक तपासून शेवटी सर्व एरर्स दाखवते.", a_en: "expect.soft() logs a failure without immediately halting the test, allowing remaining assertions in the test to execute." },
+  { cat: "Playwright", q: "Playwright मध्ये Parallel Execution आणि Trace Viewer कसे काम करतात?", a_mr: "Playwright बाय-डिफॉल्ट एकाच वेळी अनेक Worker प्रोसेसवर वेगवेगळ्या फायली रन करतो. आणि Trace Viewer मध्ये आपण प्रत्येक स्टेपचा DOM, Screenshot व Network कॉल पाहू शकतो.", a_en: "Playwright runs test files in parallel across isolated worker processes, and Trace Viewer records step-by-step DOM snapshots, screenshots, and network logs." },
+  { cat: "API & SQL", q: "PUT आणि PATCH मध्ये काय फरक आहे?", a_mr: "PUT संपूर्ण डेटा ऑब्जेक्ट बदलतो (पूर्ण फॉर्म पाठवावा लागतो). PATCH फक्त बदललेले फील्ड (उदा. फक्त फोन नंबर) अपडेट करतो.", a_en: "PUT replaces the entire resource representation, whereas PATCH applies partial updates to specific fields." },
+  { cat: "API & SQL", q: "401 Unauthorized आणि 403 Forbidden मध्ये काय फरक आहे?", a_mr: "401 म्हणजे युजर लॉगिनच नाही किंवा Token चुकीचे आहे. 403 म्हणजे युजर लॉगिन आहे, पण त्याला त्या पेजची परवानगी (Admin access) नाही.", a_en: "401 means authentication is missing or invalid; 403 means the user is authenticated but lacks authorization/permission." },
+  { cat: "API & SQL", q: "SQL मध्ये WHERE आणि HAVING मध्ये काय फरक आहे?", a_mr: "WHERE हे GROUP BY आधी वैयक्तिक रो फिल्टर करण्यासाठी वापरतात. HAVING हे GROUP BY नंतर एकत्रित (Aggregate) डेटा फिल्टर करण्यासाठी वापरतात.", a_en: "WHERE filters individual rows before grouping, whereas HAVING filters grouped records after GROUP BY and aggregate functions." },
+  { cat: "2026 AI & Non-IT", q: "२०२६ मध्ये QA मध्ये AI (उदा. Playwright MCP / Copilot) चा वापर तुम्ही कसा करता?", a_mr: "मी AI चा वापर Test Cases मधील Edge Cases शोधण्यासाठी, Boilerplate POM कोड जलद लिहिण्यासाठी आणि Playwright MCP द्वारे ब्राउझर फ्लो एक्सप्लोर करण्यासाठी करतो — पण अंतिम Assertions आणि लॉजिक मी स्वतः व्हेरिफाय करतो.", a_en: "I use AI tools like Copilot and Playwright MCP to accelerate test-case brainstorming, POM boilerplate, and failure analysis while manually verifying assertions and business logic." },
+  { cat: "2026 AI & Non-IT", q: "तुम्ही Non-IT मधून Automation QA मध्ये का स्विच करत आहात?", a_mr: "माझ्या आधीच्या क्षेत्रात मी युजरचा अनुभव, बारकावे तपासणे आणि प्रक्रियेची शिस्त शिकलो. IT मध्ये येऊन मला हीच ताकद कोड आणि ऑटोमेशन टूल्सच्या मदतीने सॉफ्टवेअरची गुणवत्ता वाढवण्यासाठी वापरायची आहे.", a_en: "My non-IT background trained me in user empathy, attention to detail, and structured workflows. Transitioning to Automation QA lets me combine those strengths with Playwright, Selenium, and API testing to ensure software quality." }
+];
+
+// ============================================================
+// 4. APPLICATION STATE & REAL-TIME PERSISTENCE
+// ============================================================
+const STORAGE_KEY = "qa_marathi_academy_v1";
+
+let appState = {
+  currentUser: null, // email/username key
+  users: {}          // map of username -> profile & progress
+};
+
+let uiState = {
+  activeView: "dashboard",
+  activeChapterId: 1,
+  activePlaygroundTab: "locator",
+  interviewFilter: "All",
+  interviewSearch: "",
+  flashcardMode: false,
+  flashcardIdx: 0,
+  flashcardFlipped: false,
+  currentPdfChapterId: 1
+};
+
+function defaultUserProgress(name, email, bg, role) {
+  return {
+    name,
+    email,
+    bg,
+    role,
+    joinedAt: new Date().toISOString().split("T")[0],
+    completedChapters: [],     // array of chapter ids
+    completedPracticals: [],   // array of chapter ids
+    quizScores: {},            // chapterId -> { correct, total }
+    projectTasks: {},          // "projId_taskIdx" -> true
+    personalNotes: {},         // chapterId -> string
+    completedDays: [1],        // 30-day tracker
+    lastUpdated: new Date().toLocaleString("mr-IN")
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        appState = parsed;
+      }
+    }
+  } catch (e) {
+    console.warn("Storage load failed:", e);
+  }
+}
+
+function saveState(toastMsg) {
+  try {
+    if (appState.currentUser && appState.users[appState.currentUser]) {
+      appState.users[appState.currentUser].lastUpdated = new Date().toLocaleString("mr-IN");
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    if (toastMsg) showToast(toastMsg);
+  } catch (e) {
+    console.warn("Storage save failed:", e);
+  }
+}
+
+function getUser() {
+  if (!appState.currentUser || !appState.users[appState.currentUser]) return null;
+  return appState.users[appState.currentUser];
+}
+
+function showToast(msg, type = "success") {
+  const container = document.getElementById("toast-container");
+  const el = document.createElement("div");
+  const bg = type === "error" ? "bg-rose-600" : "bg-slate-900";
+  el.className = `${bg} text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 transition-all duration-300`;
+  el.textContent = msg;
+  container.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = "0";
+    setTimeout(() => el.remove(), 300);
+  }, 2600);
+}
+
+function calcOverallProgress(u) {
+  if (!u) return 0;
+  const totalItems = CHAPTERS.length * 2 + PROJECTS.reduce((s, p) => s + p.tasks.length, 0);
+  const doneChapters = u.completedChapters.length;
+  const donePracticals = u.completedPracticals.length;
+  const doneProj = Object.values(u.projectTasks).filter(Boolean).length;
+  return Math.min(100, Math.round(((doneChapters + donePracticals + doneProj) / totalItems) * 100));
+}
+
+// ============================================================
+// 5. NAVIGATION & HEADER RENDER
+// ============================================================
+function switchView(viewName) {
+  uiState.activeView = viewName;
+  document.querySelectorAll(".view-section").forEach(sec => sec.classList.add("hidden"));
+  const target = document.getElementById(`view-${viewName}`);
+  if (target) target.classList.remove("hidden");
+
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    if (btn.dataset.nav === viewName) {
+      btn.classList.add("bg-white", "text-indigo-700", "shadow-sm");
+      btn.classList.remove("text-slate-600", "hover:text-slate-900");
+    } else {
+      btn.classList.remove("bg-white", "text-indigo-700", "shadow-sm");
+      btn.classList.add("text-slate-600", "hover:text-slate-900");
+    }
+  });
+
+  if (viewName === "dashboard") renderDashboard();
+  if (viewName === "curriculum") renderCurriculum();
+  if (viewName === "playground") renderPlayground();
+  if (viewName === "projects") renderProjects();
+  if (viewName === "interview") renderInterview();
+}
+
+function updateHeader() {
+  const u = getUser();
+  if (!u) return;
+  const pct = calcOverallProgress(u);
+  document.getElementById("header-username").textContent = u.name.split(" ")[0];
+  document.getElementById("header-avatar").textContent = u.name.charAt(0).toUpperCase();
+  document.getElementById("header-progress-pill").textContent = `${pct}% पूर्ण`;
+}
+
+// ============================================================
+// 6. VIEW 1: DASHBOARD
+// ============================================================
+function renderDashboard() {
+  const u = getUser();
+  const container = document.getElementById("view-dashboard");
+  if (!u) {
+    container.innerHTML = `<div class="p-8 text-center text-slate-500">कृपया लॉगिन करा...</div>`;
+    return;
+  }
+
+  const pct = calcOverallProgress(u);
+  const doneCh = u.completedChapters.length;
+  const donePr = u.completedPracticals.length;
+  const doneProj = Object.values(u.projectTasks).filter(Boolean).length;
+  const totalProj = PROJECTS.reduce((s, p) => s + p.tasks.length, 0);
+  const nextCh = CHAPTERS.find(c => !u.completedChapters.includes(c.id)) || CHAPTERS[CHAPTERS.length - 1];
+
+  const daysHtml = Array.from({ length: 30 }, (_, i) => {
+    const day = i + 1;
+    const active = u.completedDays.includes(day);
+    return `<button onclick="toggleDay(${day})" class="h-8 rounded-lg text-xs font-bold border transition ${
+      active
+        ? "bg-emerald-500 border-emerald-600 text-white shadow-sm"
+        : "bg-white border-slate-200 text-slate-600 hover:border-indigo-400"
+    }">D${day}</button>`;
+  }).join("");
+
+  container.innerHTML = `
+    <!-- Hero Banner -->
+    <div class="rounded-2xl bg-gradient-to-r from-indigo-700 via-indigo-600 to-violet-600 text-white p-6 sm:p-8 shadow-lg">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 bg-white/15 px-3 py-1 rounded-full text-xs font-semibold">
+            <span>🚀 ३०-दिवसीय जॉब-रेडी मिशन</span>
+            <span>•</span>
+            <span>${u.role}</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">नमस्कार, ${u.name}!</h2>
+          <p class="text-sm text-indigo-100 leading-relaxed">
+            तुमचा सर्व अभ्यास, प्रॅक्टिकल्स आणि प्रोजेक्ट प्रोग्रेस रिअल-टाइममध्ये ऑटोमॅटिक सेव्ह होत आहे.
+            पुढचे पाऊल: <strong>चॅप्टर ${nextCh.id} — ${nextCh.title}</strong>.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button onclick="openChapter(${nextCh.id})" class="px-4 py-2.5 rounded-xl bg-white text-indigo-700 font-bold text-xs sm:text-sm hover:bg-indigo-50 transition shadow">
+              ▶ चॅप्टर ${nextCh.id} सुरू करा
+            </button>
+            <button onclick="switchView('playground')" class="px-4 py-2.5 rounded-xl bg-indigo-500/40 border border-white/30 text-white font-semibold text-xs sm:text-sm hover:bg-indigo-500/60 transition">
+              🛠️ प्रॅक्टिस लॅब उघडा
+            </button>
+          </div>
+        </div>
+
+        <!-- Readiness Ring Card -->
+        <div class="bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-5 min-w-[200px] text-center">
+          <div class="text-4xl font-extrabold">${pct}%</div>
+          <div class="text-xs text-indigo-100 mt-1 font-semibold">Job Readiness Score</div>
+          <div class="w-full bg-white/20 h-2.5 rounded-full mt-3 overflow-hidden">
+            <div class="bg-emerald-400 h-full rounded-full transition-all duration-500" style="width:${pct}%"></div>
+          </div>
+          <div class="text-[11px] text-indigo-100 mt-2">शेवटचे अपडेट: ${u.lastUpdated}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="glass-card rounded-2xl p-4">
+        <div class="text-xs font-semibold text-slate-500">पूर्ण झालेले चॅप्टर्स</div>
+        <div class="text-2xl font-extrabold text-slate-900 mt-1">${doneCh} / ${CHAPTERS.length}</div>
+        <div class="text-[11px] text-indigo-600 mt-1 font-semibold">Basic ते 2026 AI Tools</div>
+      </div>
+      <div class="glass-card rounded-2xl p-4">
+        <div class="text-xs font-semibold text-slate-500">इंडस्ट्री प्रॅक्टिकल्स</div>
+        <div class="text-2xl font-extrabold text-slate-900 mt-1">${donePr} / ${CHAPTERS.length}</div>
+        <div class="text-[11px] text-emerald-600 mt-1 font-semibold">हँड्स-ऑन लॅब्स</div>
+      </div>
+      <div class="glass-card rounded-2xl p-4">
+        <div class="text-xs font-semibold text-slate-500">प्रोजेक्ट टास्क्स</div>
+        <div class="text-2xl font-extrabold text-slate-900 mt-1">${doneProj} / ${totalProj}</div>
+        <div class="text-[11px] text-violet-600 mt-1 font-semibold">GitHub पोर्टफोलिओ</div>
+      </div>
+      <div class="glass-card rounded-2xl p-4">
+        <div class="text-xs font-semibold text-slate-500">३०-दिवस स्टडी स्ट्रीक</div>
+        <div class="text-2xl font-extrabold text-slate-900 mt-1">${u.completedDays.length} / 30 दिवस</div>
+        <div class="text-[11px] text-amber-600 mt-1 font-semibold">रोज २ तास सराव</div>
+      </div>
+    </div>
+
+    <!-- 30-Day Tracker & Chapter Quick Cards -->
+    <div class="grid lg:grid-cols-3 gap-6">
+      <div class="glass-card rounded-2xl p-5 lg:col-span-1">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-bold text-slate-900">📅 ३०-दिवसीय प्रोग्रेस ट्रॅकर</h3>
+          <span class="text-[11px] text-slate-500">दिवसावर क्लिक करा</span>
+        </div>
+        <div class="grid grid-cols-6 gap-2">
+          ${daysHtml}
+        </div>
+        <p class="text-[11px] text-slate-500 mt-3">
+          दररोज अभ्यास पूर्ण झाल्यावर त्या दिवसावर क्लिक करा — तुमचा डेटा ऑटोमॅटिक सेव्ह होतो.
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 lg:col-span-2">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-bold text-slate-900">📚 संपूर्ण अभ्यासक्रम रोडमॅप (मराठी PDF Notes सह)</h3>
+          <button onclick="switchView('curriculum')" class="text-xs font-semibold text-indigo-600 hover:underline">सर्व पहा →</button>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          ${CHAPTERS.map(ch => {
+            const isDone = u.completedChapters.includes(ch.id);
+            return `
+              <div class="p-3.5 rounded-xl border ${isDone ? "border-emerald-200 bg-emerald-50/40" : "border-slate-200 bg-white"} flex flex-col justify-between gap-2">
+                <div>
+                  <div class="flex items-center justify-between text-[11px] font-bold">
+                    <span class="text-indigo-600">${ch.days}</span>
+                    <span class="${isDone ? "text-emerald-600" : "text-slate-400"}">${isDone ? "✓ पूर्ण" : "बाकी"}</span>
+                  </div>
+                  <h4 class="text-sm font-bold text-slate-900 mt-0.5">${ch.id}. ${ch.title}</h4>
+                </div>
+                <div class="flex items-center gap-2 pt-1">
+                  <button onclick="openChapter(${ch.id})" class="flex-1 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">शिका</button>
+                  <button onclick="openPdfModal(${ch.id})" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold" title="PDF Notes">📄 PDF</button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function toggleDay(day) {
+  const u = getUser();
+  if (!u) return;
+  if (u.completedDays.includes(day)) {
+    u.completedDays = u.completedDays.filter(d => d !== day);
+  } else {
+    u.completedDays.push(day);
+  }
+  saveState(`दिवस ${day} अपडेट झाला!`);
+  renderDashboard();
+}
+
+function openChapter(chId) {
+  uiState.activeChapterId = chId;
+  switchView("curriculum");
+}
+
+// ============================================================
+// 7. VIEW 2: CURRICULUM (CHAPTERS + PRACTICALS + QUIZ + PDF)
+// ============================================================
+function renderCurriculum() {
+  const u = getUser();
+  const container = document.getElementById("view-curriculum");
+  if (!u) return;
+
+  const ch = CHAPTERS.find(c => c.id === uiState.activeChapterId) || CHAPTERS[0];
+  const isChDone = u.completedChapters.includes(ch.id);
+  const isPrDone = u.completedPracticals.includes(ch.id);
+  const savedNote = u.personalNotes[ch.id] || "";
+  const quizScore = u.quizScores[ch.id];
+
+  container.innerHTML = `
+    <div class="grid lg:grid-cols-12 gap-6 items-start">
+      <!-- Left Chapter Sidebar -->
+      <aside class="lg:col-span-4 glass-card rounded-2xl p-4 space-y-2 lg:sticky lg:top-20">
+        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider px-2 pb-1">८ चॅप्टर्स (Basic ते Advanced)</div>
+        ${CHAPTERS.map(item => {
+          const active = item.id === ch.id;
+          const done = u.completedChapters.includes(item.id);
+          return `
+            <button onclick="selectChapter(${item.id})" class="w-full text-left p-3 rounded-xl border transition flex items-start gap-3 ${
+              active
+                ? "bg-indigo-600 border-indigo-600 text-white shadow-md"
+                : "bg-white border-slate-200 hover:border-indigo-300 text-slate-800"
+            }">
+              <span class="w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${
+                active ? "bg-white/20 text-white" : done ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-600"
+              }">${done ? "✓" : item.id}</span>
+              <div class="min-w-0">
+                <div class="text-[11px] font-semibold ${active ? "text-indigo-100" : "text-indigo-600"}">${item.days} • ${item.badge}</div>
+                <div class="text-xs sm:text-sm font-bold leading-snug mt-0.5">${item.title}</div>
+              </div>
+            </button>
+          `;
+        }).join("")}
+      </aside>
+
+      <!-- Main Chapter Content -->
+      <div class="lg:col-span-8 space-y-6">
+        <!-- Chapter Header Card -->
+        <div class="glass-card rounded-2xl p-5 sm:p-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">${ch.days} • ${ch.badge}</span>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openPdfModal(${ch.id})" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                📄 PDF Notes डाउनलोड करा (मराठी)
+              </button>
+              <button onclick="toggleChapterComplete(${ch.id})" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${
+                isChDone ? "bg-emerald-600 text-white" : "bg-slate-900 hover:bg-slate-800 text-white"
+              }">
+                ${isChDone ? "✓ चॅप्टर पूर्ण झाला" : "चॅप्टर पूर्ण मार्क करा"}
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">${ch.id}. ${ch.title}</h2>
+            <p class="text-sm text-slate-500 mt-1">${ch.subtitle}</p>
+          </div>
+
+          <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-4 text-sm text-slate-700 leading-relaxed">
+            <strong class="text-indigo-900">सोप्या मराठीत सारांश:</strong> ${ch.summaryMr}
+          </div>
+
+          <!-- Concepts -->
+          <div class="space-y-4 pt-2">
+            ${ch.concepts.map(c => `
+              <div class="border border-slate-200 rounded-xl p-4 bg-white space-y-1.5">
+                <h3 class="text-sm sm:text-base font-bold text-slate-900">${c.heading}</h3>
+                <div class="text-xs sm:text-sm text-slate-700 leading-relaxed">${c.body}</div>
+              </div>
+            `).join("")}
+          </div>
+
+          <!-- Code Example -->
+          <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950 text-slate-100">
+            <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800">
+              <span class="text-xs font-semibold text-slate-300">💻 ${ch.codeTitle}</span>
+              <button onclick="copyChapterCode(${ch.id})" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200">
+                Copy Code
+              </button>
+            </div>
+            <pre class="p-4 text-xs overflow-x-auto leading-relaxed"><code>${escapeHtml(ch.code)}</code></pre>
+          </div>
+        </div>
+
+        <!-- Industry Practical Card -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-emerald-500 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-extrabold text-slate-900">🛠️ ${ch.practical.title}</h3>
+            <button onclick="togglePracticalComplete(${ch.id})" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+              isPrDone ? "bg-emerald-600 text-white" : "bg-emerald-50 text-emerald-700 border border-emerald-300 hover:bg-emerald-100"
+            }">
+              ${isPrDone ? "✓ प्रॅक्टिकल पूर्ण" : "प्रॅक्टिकल पूर्ण केले"}
+            </button>
+          </div>
+          <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-slate-700">
+            ${ch.practical.steps.map(s => `<li>${s}</li>`).join("")}
+          </ol>
+        </div>
+
+        <!-- Interactive Quiz Card -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-slate-900">📝 सराव चाचणी (Interactive Quiz)</h3>
+            ${quizScore ? `<span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">स्कोर: ${quizScore.correct}/${quizScore.total}</span>` : ""}
+          </div>
+          <div id="quiz-box-${ch.id}" class="space-y-4">
+            ${ch.quiz.map((qItem, qIdx) => `
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <p class="text-sm font-bold text-slate-900">${qIdx + 1}. ${qItem.q}</p>
+                <div class="grid sm:grid-cols-2 gap-2">
+                  ${qItem.options.map((opt, oIdx) => `
+                    <button onclick="answerQuiz(${ch.id}, ${qIdx}, ${oIdx})" id="qbtn-${ch.id}-${qIdx}-${oIdx}" class="text-left px-3 py-2 rounded-lg border border-slate-300 bg-white hover:border-indigo-500 text-xs font-medium text-slate-800 transition">
+                      ${opt}
+                    </button>
+                  `).join("")}
+                </div>
+                <div id="qexp-${ch.id}-${qIdx}" class="hidden text-xs p-2.5 rounded-lg"></div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- Personal Notes Auto-Save -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900">✍️ तुमच्या स्वतःच्या नोट्स (Auto-Saved)</h3>
+            <span class="text-[11px] text-emerald-600 font-semibold">रिअल-टाइम सेव्ह</span>
+          </div>
+          <textarea oninput="savePersonalNote(${ch.id}, this.value)" rows="3" placeholder="या चॅप्टरबद्दल तुमचे मुद्दे किंवा शंका इथे लिहा..." class="w-full p-3 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 outline-none">${escapeHtml(savedNote)}</textarea>
+        </div>
+
+        <!-- Bottom Chapter Nav & PDF -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button onclick="openPdfModal(${ch.id})" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow">
+            📄 चॅप्टर ${ch.id} मराठी PDF Notes डाउनलोड करा
+          </button>
+          <div class="flex gap-2">
+            ${ch.id > 1 ? `<button onclick="selectChapter(${ch.id - 1})" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-xs font-bold hover:bg-slate-50">← मागील चॅप्टर</button>` : ""}
+            ${ch.id < CHAPTERS.length ? `<button onclick="selectChapter(${ch.id + 1})" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">पुढील चॅप्टर →</button>` : `<button onclick="switchView('interview')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">मुलाखत तयारीकडे जा →</button>`}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function selectChapter(id) {
+  uiState.activeChapterId = id;
+  renderCurriculum();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function toggleChapterComplete(id) {
+  const u = getUser();
+  if (!u) return;
+  if (u.completedChapters.includes(id)) {
+    u.completedChapters = u.completedChapters.filter(x => x !== id);
+  } else {
+    u.completedChapters.push(id);
+  }
+  saveState("चॅप्टर प्रोग्रेस सेव्ह झाला!");
+  updateHeader();
+  renderCurriculum();
+}
+
+function togglePracticalComplete(id) {
+  const u = getUser();
+  if (!u) return;
+  if (u.completedPracticals.includes(id)) {
+    u.completedPracticals = u.completedPracticals.filter(x => x !== id);
+  } else {
+    u.completedPracticals.push(id);
+  }
+  saveState("प्रॅक्टिकल प्रोग्रेस सेव्ह झाला!");
+  updateHeader();
+  renderCurriculum();
+}
+
+function answerQuiz(chId, qIdx, chosenIdx) {
+  const ch = CHAPTERS.find(c => c.id === chId);
+  const qItem = ch.quiz[qIdx];
+  const isCorrect = chosenIdx === qItem.ans;
+
+  qItem.options.forEach((_, idx) => {
+    const btn = document.getElementById(`qbtn-${chId}-${qIdx}-${idx}`);
+    if (!btn) return;
+    btn.classList.remove("bg-emerald-100", "border-emerald-500", "bg-rose-100", "border-rose-500");
+    if (idx === qItem.ans) {
+      btn.classList.add("bg-emerald-100", "border-emerald-500");
+    } else if (idx === chosenIdx && !isCorrect) {
+      btn.classList.add("bg-rose-100", "border-rose-500");
+    }
+  });
+
+  const expEl = document.getElementById(`qexp-${chId}-${qIdx}`);
+  expEl.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "bg-rose-50", "text-rose-800");
+  expEl.classList.add(isCorrect ? "bg-emerald-50" : "bg-rose-50", isCorrect ? "text-emerald-800" : "text-rose-800");
+  expEl.textContent = (isCorrect ? "✅ बरोबर! " : "❌ चुकले. ") + qItem.exp;
+
+  const u = getUser();
+  if (u) {
+    if (!u.quizScores[chId]) u.quizScores[chId] = { correct: 0, total: ch.quiz.length, answered: {} };
+    u.quizScores[chId].answered = u.quizScores[chId].answered || {};
+    u.quizScores[chId].answered[qIdx] = isCorrect;
+    u.quizScores[chId].correct = Object.values(u.quizScores[chId].answered).filter(Boolean).length;
+    saveState();
+  }
+}
+
+function savePersonalNote(chId, val) {
+  const u = getUser();
+  if (!u) return;
+  u.personalNotes[chId] = val;
+  saveState();
+}
+
+function copyChapterCode(chId) {
+  const ch = CHAPTERS.find(c => c.id === chId);
+  if (!ch) return;
+  copyText(ch.code);
+  showToast("कोड कॉपी झाला!");
+}
+
+// ============================================================
+// 8. PDF NOTES MODAL (MARATHI PRINT-TO-PDF + HTML DOWNLOAD)
+// ============================================================
+function openPdfModal(chId) {
+  uiState.currentPdfChapterId = chId;
+  const ch = CHAPTERS.find(c => c.id === chId);
+  const u = getUser();
+  if (!ch) return;
+
+  const noteArea = document.getElementById("pdf-print-area");
+  noteArea.innerHTML = `
+    <div class="border-b-2 border-indigo-600 pb-4">
+      <div class="text-xs font-bold text-indigo-600 uppercase">QA मराठी अकॅडमी २०२६ • अधिकृत मराठी स्टडी नोट्स</div>
+      <h1 class="text-2xl font-extrabold text-slate-900 mt-1">चॅप्टर ${ch.id}: ${ch.title}</h1>
+      <p class="text-xs text-slate-500 mt-1">${ch.days} | विद्यार्थी: ${u ? u.name : "QA Learner"} | ${ch.subtitle}</p>
+    </div>
+
+    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+      <h2 class="text-sm font-bold text-slate-900 mb-1">📌 सोप्या मराठीत सारांश</h2>
+      <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${ch.summaryMr}</p>
+    </div>
+
+    <div class="space-y-3">
+      <h2 class="text-base font-bold text-slate-900 border-b border-slate-200 pb-1">📖 मुख्य संकल्पना (Concepts)</h2>
+      ${ch.concepts.map(c => `
+        <div>
+          <h3 class="text-sm font-bold text-indigo-800">${c.heading}</h3>
+          <div class="text-xs sm:text-sm text-slate-700 leading-relaxed mt-0.5">${c.body}</div>
+        </div>
+      `).join("")}
+    </div>
+
+    <div>
+      <h2 class="text-base font-bold text-slate-900 border-b border-slate-200 pb-1 mb-2">⚡ महत्त्वाचा Cheat Sheet (मुलाखतीसाठी)</h2>
+      <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm text-slate-700">
+        ${ch.notesCheatsheet.map(n => `<li>${n}</li>`).join("")}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-base font-bold text-slate-900 border-b border-slate-200 pb-1 mb-2">💻 कोड उदाहरण</h2>
+      <pre class="bg-slate-100 p-3 rounded-lg text-[11px] border border-slate-300 whitespace-pre-wrap">${escapeHtml(ch.code)}</pre>
+    </div>
+
+    <div>
+      <h2 class="text-base font-bold text-slate-900 border-b border-slate-200 pb-1 mb-2">🛠️ प्रॅक्टिकल असाइनमेंट</h2>
+      <ol class="list-decimal list-inside space-y-1 text-xs sm:text-sm text-slate-700">
+        ${ch.practical.steps.map(s => `<li>${s}</li>`).join("")}
+      </ol>
+    </div>
+  `;
+
+  const modal = document.getElementById("pdf-print-modal");
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+}
+
+function closePdfModal() {
+  const modal = document.getElementById("pdf-print-modal");
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+}
+
+function downloadHtmlNotes() {
+  const ch = CHAPTERS.find(c => c.id === uiState.currentPdfChapterId);
+  const content = document.getElementById("pdf-print-area").innerHTML;
+  const fullDoc = `<!DOCTYPE html><html lang="mr"><head><meta charset="UTF-8"><title>Chapter ${ch.id} Marathi Notes</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet"><style>body{font-family:'Noto Sans Devanagari',sans-serif;max-width:800px;margin:40px auto;padding:20px;line-height:1.7;color:#0f172a}pre{background:#f1f5f9;padding:12px;border-radius:8px;overflow:auto}</style></head><body>${content}</body></html>`;
+  const blob = new Blob([fullDoc], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `QA_Marathi_Notes_Chapter_${ch.id}.html`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("मराठी Notes फाईल डाउनलोड झाली!");
+}
+
+// ============================================================
+// 9. VIEW 3: INTERACTIVE QA PLAYGROUND (LOCATOR, API, BUG)
+// ============================================================
+function renderPlayground() {
+  const container = document.getElementById("view-playground");
+  const tab = uiState.activePlaygroundTab;
+
+  container.innerHTML = `
+    <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">🛠️ इंटरअ‍ॅक्टिव्ह QA प्रॅक्टिस लॅब</h2>
+          <p class="text-xs sm:text-sm text-slate-500">इथेच प्रत्यक्ष XPath, CSS Selectors, API Requests आणि Jira Bug Reports चा सराव करा.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1 rounded-xl">
+          <button onclick="setPgTab('locator')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${tab === 'locator' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600'}">🎯 Locator / XPath Tester</button>
+          <button onclick="setPgTab('api')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${tab === 'api' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600'}">🔌 API Simulator</button>
+          <button onclick="setPgTab('bug')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${tab === 'bug' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600'}">🐞 Bug Report Builder</button>
+        </div>
+      </div>
+
+      <div id="pg-body"></div>
+    </div>
+  `;
+
+  if (tab === "locator") renderLocatorLab();
+  if (tab === "api") renderApiLab();
+  if (tab === "bug") renderBugLab();
+}
+
+function setPgTab(t) {
+  uiState.activePlaygroundTab = t;
+  renderPlayground();
+}
+
+function renderLocatorLab() {
+  document.getElementById("pg-body").innerHTML = `
+    <div class="grid lg:grid-cols-2 gap-6">
+      <div class="space-y-3">
+        <label class="block text-xs font-bold text-slate-700">CSS Selector किंवा XPath टाका आणि 'Test Locator' दाबा:</label>
+        <div class="flex gap-2">
+          <input id="loc-input" type="text" value="//button[@id='checkout-btn']" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 font-mono text-xs focus:ring-2 focus:ring-indigo-500 outline-none" />
+          <button onclick="runLocatorTest()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Test Locator</button>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="presetLoc('#email-input')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-mono">#email-input</button>
+          <button onclick="presetLoc('//input[@data-test=&quot;pwd&quot;]')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-mono">//input[@data-test="pwd"]</button>
+          <button onclick="presetLoc('.product-card')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-mono">.product-card</button>
+          <button onclick="presetLoc('//button[contains(text(),&quot;Checkout&quot;)]')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-mono">//button[contains(text(),"Checkout")]</button>
+        </div>
+        <div id="loc-result" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">
+          निकाल इथे दिसेल...
+        </div>
+      </div>
+
+      <!-- Simulated DOM -->
+      <div class="border border-slate-300 rounded-xl p-4 bg-slate-50 space-y-3">
+        <div class="text-xs font-bold text-slate-500">सिम्युलेटेड E-Commerce DOM (सराव एरिया)</div>
+        <div id="sim-dom" class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
+          <input id="email-input" type="email" placeholder="Enter Email" class="w-full px-3 py-1.5 border border-slate-300 rounded text-xs" />
+          <input data-test="pwd" type="password" placeholder="Password" class="w-full px-3 py-1.5 border border-slate-300 rounded text-xs" />
+          <div class="grid grid-cols-2 gap-2">
+            <div class="product-card p-2 border border-slate-200 rounded text-xs">📱 Phone - ₹25,000</div>
+            <div class="product-card p-2 border border-slate-200 rounded text-xs">💻 Laptop - ₹55,000</div>
+          </div>
+          <button id="checkout-btn" class="px-4 py-2 rounded bg-emerald-600 text-white text-xs font-bold">Proceed to Checkout</button>
+        </div>
+      </div>
+    </div>
+  `;
+  runLocatorTest();
+}
+
+function presetLoc(val) {
+  document.getElementById("loc-input").value = val;
+  runLocatorTest();
+}
+
+function runLocatorTest() {
+  const query = document.getElementById("loc-input").value.trim();
+  const dom = document.getElementById("sim-dom");
+  const resBox = document.getElementById("loc-result");
+
+  dom.querySelectorAll("*").forEach(el => el.classList.remove("ring-2", "ring-amber-500", "bg-amber-50"));
+
+  if (!query) {
+    resBox.textContent = "कृपया लोकेटर टाका.";
+    return;
+  }
+  try {
+    let matches = [];
+    if (query.startsWith("/") || query.startsWith("(")) {
+      const xr = document.evaluate(query, dom, null, XPathResult.ORDERED_NODE_SNAPSHOT_TYPE, null);
+      for (let i = 0; i < xr.snapshotLength; i++) matches.push(xr.snapshotItem(i));
+    } else {
+      matches = Array.from(dom.querySelectorAll(query));
+    }
+
+    matches.forEach(el => el.classList.add("ring-2", "ring-amber-500", "bg-amber-50"));
+    if (matches.length > 0) {
+      resBox.className = "p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800";
+      resBox.textContent = `✅ यशस्वी! ${matches.length} एलिमेंट सापडले (पिवळ्या रंगात हायलाइट केले आहेत).`;
+    } else {
+      resBox.className = "p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-800";
+      resBox.textContent = "❌ कोणताही एलिमेंट सापडला नाही (0 matches). XPath किंवा CSS तपासा.";
+    }
+  } catch (e) {
+    resBox.className = "p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-800";
+    resBox.textContent = "⚠️ चुकीचा सिंटॅक्स: " + e.message;
+  }
+}
+
+function renderApiLab() {
+  document.getElementById("pg-body").innerHTML = `
+    <div class="space-y-4">
+      <div class="flex flex-wrap gap-2">
+        <select id="api-method" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+          <option value="GET">GET</option>
+          <option value="POST">POST</option>
+          <option value="PUT">PUT</option>
+          <option value="DELETE">DELETE</option>
+        </select>
+        <select id="api-endpoint" class="flex-1 min-w-[200px] px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono bg-white">
+          <option value="/api/v1/users">/api/v1/users (Valid Users List)</option>
+          <option value="/api/v1/orders/101">/api/v1/orders/101 (Order Details)</option>
+          <option value="/api/v1/admin/secret">/api/v1/admin/secret (No Auth Token)</option>
+          <option value="/api/v1/unknown">/api/v1/unknown (Invalid Endpoint)</option>
+        </select>
+        <button onclick="sendSimApi()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Send Request</button>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">Request Body (JSON - POST/PUT साठी):</label>
+        <textarea id="api-req-body" rows="3" class="w-full p-3 rounded-xl border border-slate-300 font-mono text-xs">{ "name": "Gajanan", "role": "Automation QA" }</textarea>
+      </div>
+      <div id="api-res-box" class="rounded-xl border border-slate-800 bg-slate-950 text-slate-100 p-4 text-xs font-mono space-y-2">
+        <div class="text-slate-400">वर Send Request दाबून HTTP Status Code आणि JSON Response पहा...</div>
+      </div>
+    </div>
+  `;
+}
+
+function sendSimApi() {
+  const method = document.getElementById("api-method").value;
+  const ep = document.getElementById("api-endpoint").value;
+  const reqBody = document.getElementById("api-req-body").value;
+  const box = document.getElementById("api-res-box");
+
+  let status = "200 OK";
+  let statusColor = "text-emerald-400";
+  let resp = {};
+
+  if (ep.includes("secret")) {
+    status = "401 Unauthorized";
+    statusColor = "text-rose-400";
+    resp = { error: "Missing Bearer Token in Authorization Header", hint: "Auth टोकन नसल्यास 401 मिळतो." };
+  } else if (ep.includes("unknown")) {
+    status = "404 Not Found";
+    statusColor = "text-amber-400";
+    resp = { error: "Endpoint does not exist" };
+  } else if (method === "POST") {
+    status = "201 Created";
+    try {
+      resp = { message: "Resource created successfully", id: 504, data: JSON.parse(reqBody) };
+    } catch {
+      status = "400 Bad Request";
+      statusColor = "text-rose-400";
+      resp = { error: "Invalid JSON syntax in request body" };
+    }
+  } else if (method === "DELETE") {
+    status = "204 No Content";
+    resp = { message: "Record deleted" };
+  } else {
+    resp = { status: "success", data: [{ id: 101, user: "Gajanan", track: "Playwright + Selenium" }] };
+  }
+
+  box.innerHTML = `
+    <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+      <span>Status: <strong class="${statusColor}">${status}</strong></span>
+      <span class="text-slate-400">Time: 142 ms</span>
+    </div>
+    <pre class="overflow-x-auto text-emerald-300">${escapeHtml(JSON.stringify(resp, null, 2))}</pre>
+  `;
+}
+
+function renderBugLab() {
+  document.getElementById("pg-body").innerHTML = `
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="space-y-3">
+        <input id="bug-title" type="text" placeholder="Bug Title (उदा. Payment button not working on mobile)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+        <div class="grid grid-cols-2 gap-2">
+          <select id="bug-sev" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+            <option>Severity: Critical</option><option>Severity: High</option><option>Severity: Medium</option><option>Severity: Low</option>
+          </select>
+          <select id="bug-pri" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+            <option>Priority: P1 (Immediate)</option><option>Priority: P2 (High)</option><option>Priority: P3 (Normal)</option>
+          </select>
+        </div>
+        <textarea id="bug-steps" rows="3" placeholder="Steps to Reproduce (१. Login करा, २. Cart उघडा...)" class="w-full p-3 rounded-xl border border-slate-300 text-xs"></textarea>
+        <input id="bug-exp" type="text" placeholder="Expected Result" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+        <input id="bug-act" type="text" placeholder="Actual Result" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+        <button onclick="generateBugCard()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Jira Bug Report तयार करा</button>
+      </div>
+      <div id="bug-preview" class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs space-y-2">
+        <div class="font-bold text-slate-500">तयार झालेला Jira Report इथे दिसेल...</div>
+      </div>
+    </div>
+  `;
+}
+
+function generateBugCard() {
+  const t = document.getElementById("bug-title").value || "Checkout button unresponsive";
+  const s = document.getElementById("bug-sev").value;
+  const p = document.getElementById("bug-pri").value;
+  const st = document.getElementById("bug-steps").value || "1. Open Cart\n2. Click Checkout";
+  const ex = document.getElementById("bug-exp").value || "Redirect to Payment Page";
+  const ac = document.getElementById("bug-act").value || "Page freezes with 500 error";
+
+  const txt = `**Title:** ${t}\n**${s}** | **${p}**\n**Steps to Reproduce:**\n${st}\n**Expected:** ${ex}\n**Actual:** ${ac}`;
+  document.getElementById("bug-preview").innerHTML = `
+    <div class="flex justify-between items-center">
+      <span class="font-bold text-indigo-700">BUG-${Math.floor(100 + Math.random() * 900)}</span>
+      <button onclick="copyText(\`${txt.replace(/`/g, "")}\`); showToast('Bug Report कॉपी झाला!')" class="px-2.5 py-1 rounded bg-slate-900 text-white text-[11px]">Copy Jira Format</button>
+    </div>
+    <pre class="whitespace-pre-wrap text-slate-800 bg-white p-3 rounded-lg border border-slate-200">${escapeHtml(txt)}</pre>
+  `;
+}
+
+// ============================================================
+// 10. VIEW 4: INDUSTRY PROJECTS
+// ============================================================
+function renderProjects() {
+  const u = getUser();
+  const container = document.getElementById("view-projects");
+  if (!u) return;
+
+  container.innerHTML = `
+    <div class="space-y-2">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">🚀 इंडस्ट्री प्रोजेक्ट्स (GitHub पोर्टफोलिओ बिल्डर)</h2>
+      <p class="text-xs sm:text-sm text-slate-600">नोकरीच्या मुलाखतीत हे प्रोजेक्ट्स दाखवून तुम्ही फ्रेशर/Non-IT असूनही प्रॅक्टिकल अनुभव सिद्ध करू शकता.</p>
+    </div>
+
+    <div class="space-y-5">
+      ${PROJECTS.map(p => {
+        const doneCount = p.tasks.filter((_, idx) => u.projectTasks[`${p.id}_${idx}`]).length;
+        return `
+          <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">${p.level}</span>
+                <h3 class="text-lg font-extrabold text-slate-900 mt-2">${p.title}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">${p.desc}</p>
+              </div>
+              <div class="text-right">
+                <div class="text-sm font-extrabold text-emerald-600">${doneCount} / ${p.tasks.length} पूर्ण</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${p.tools.map(t => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold">${t}</span>`).join("")}
+            </div>
+            <div class="space-y-2 pt-2 border-t border-slate-100">
+              ${p.tasks.map((task, idx) => {
+                const key = `${p.id}_${idx}`;
+                const checked = !!u.projectTasks[key];
+                return `
+                  <label class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200">
+                    <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleProjectTask('${key}')" class="mt-0.5 w-4 h-4 accent-indigo-600 rounded" />
+                    <span class="text-xs sm:text-sm ${checked ? "line-through text-slate-400" : "text-slate-800"}">${escapeHtml(task)}</span>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+function toggleProjectTask(key) {
+  const u = getUser();
+  if (!u) return;
+  u.projectTasks[key] = !u.projectTasks[key];
+  saveState("प्रोजेक्ट टास्क अपडेट झाला!");
+  updateHeader();
+  renderProjects();
+}
+
+// ============================================================
+// 11. VIEW 5: INTERVIEW PREPARATION
+// ============================================================
+function renderInterview() {
+  const container = document.getElementById("view-interview");
+  const cats = ["All", "Manual & Agile", "Java & JS", "Selenium", "Playwright", "API & SQL", "2026 AI & Non-IT"];
+
+  const filtered = INTERVIEW_QA.filter(item => {
+    const matchCat = uiState.interviewFilter === "All" || item.cat === uiState.interviewFilter;
+    const q = uiState.interviewSearch.toLowerCase();
+    const matchSearch = !q || item.q.toLowerCase().includes(q) || item.a_mr.toLowerCase().includes(q) || item.a_en.toLowerCase().includes(q);
+    return matchCat && matchSearch;
+  });
+
+  const fc = filtered[uiState.flashcardIdx % Math.max(1, filtered.length)];
+
+  container.innerHTML = `
+    <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">🎯 सखोल मुलाखत तयारी (Interview Prep)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">मराठीत स्पष्टीकरण + मुलाखतीत बोलण्यासाठी अचूक इंग्रजी उत्तर!</p>
+        </div>
+        <button onclick="toggleFlashcardMode()" class="px-4 py-2 rounded-xl text-xs font-bold transition ${
+          uiState.flashcardMode ? "bg-indigo-600 text-white" : "bg-slate-900 text-white hover:bg-slate-800"
+        }">
+          ${uiState.flashcardMode ? "📋 सर्व यादी पहा" : "🃏 Flashcard मॉक इंटरव्ह्यू मोड"}
+        </button>
+      </div>
+
+      <!-- Filters & Search -->
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input type="text" value="${escapeHtml(uiState.interviewSearch)}" oninput="setIntSearch(this.value)" placeholder="प्रश्न शोधा (उदा. Playwright, XPath, Severity, API)..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+        <div class="flex flex-wrap gap-1.5">
+          ${cats.map(c => `
+            <button onclick="setIntCat('${c}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+              uiState.interviewFilter === c ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+            }">${c}</button>
+          `).join("")}
+        </div>
+      </div>
+
+      ${uiState.flashcardMode && fc ? `
+        <div class="max-w-2xl mx-auto p-6 rounded-2xl border-2 border-indigo-200 bg-indigo-50/40 text-center space-y-4">
+          <div class="text-xs font-bold text-indigo-600">${fc.cat} • प्रश्न ${(uiState.flashcardIdx % filtered.length) + 1} / ${filtered.length}</div>
+          <h3 class="text-lg font-extrabold text-slate-900">${fc.q}</h3>
+          ${uiState.flashcardFlipped ? `
+            <div class="text-left bg-white p-4 rounded-xl border border-slate-200 space-y-2 text-xs sm:text-sm">
+              <p><strong class="text-indigo-700">मराठीत समजून घ्या:</strong> ${fc.a_mr}</p>
+              <p class="pt-2 border-t border-slate-100"><strong class="text-emerald-700">Interview English Answer:</strong> ${fc.a_en}</p>
+            </div>
+          ` : `<p class="text-xs text-slate-500">आधी मनात उत्तर आठवा, मग खालील बटण दाबा.</p>`}
+          <div class="flex justify-center gap-3 pt-2">
+            <button onclick="flipFlashcard()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">${uiState.flashcardFlipped ? "उत्तर लपवा" : "उत्तर पहा"}</button>
+            <button onclick="nextFlashcard()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">पुढचा प्रश्न →</button>
+          </div>
+        </div>
+      ` : `
+        <div class="space-y-3">
+          ${filtered.map((item, idx) => `
+            <div class="border border-slate-200 rounded-xl p-4 bg-white space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full">${item.cat}</span>
+                <span class="text-[11px] text-slate-400">#${idx + 1}</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">${item.q}</h3>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed"><strong class="text-slate-900">मराठीत स्पष्टीकरण:</strong> ${item.a_mr}</p>
+              <div class="bg-emerald-50/70 border border-emerald-200 rounded-lg p-2.5 text-xs text-emerald-900">
+                <strong>💬 Interview English Answer:</strong> ${item.a_en}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `}
+    </div>
+  `;
+}
+
+function setIntCat(c) { uiState.interviewFilter = c; uiState.flashcardIdx = 0; renderInterview(); }
+function setIntSearch(v) { uiState.interviewSearch = v; uiState.flashcardIdx = 0; renderInterview(); }
+function toggleFlashcardMode() { uiState.flashcardMode = !uiState.flashcardMode; uiState.flashcardFlipped = false; renderInterview(); }
+function flipFlashcard() { uiState.flashcardFlipped = !uiState.flashcardFlipped; renderInterview(); }
+function nextFlashcard() { uiState.flashcardIdx++; uiState.flashcardFlipped = false; renderInterview(); }
+
+// ============================================================
+// 12. AUTH, BACKUP, UTILITIES & INIT
+// ============================================================
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch {}
+  ta.remove();
+}
+
+function openAuthModal() {
+  const m = document.getElementById("auth-modal");
+  m.classList.remove("hidden");
+  m.classList.add("flex");
+}
+
+function closeAuthModal() {
+  const m = document.getElementById("auth-modal");
+  m.classList.add("hidden");
+  m.classList.remove("flex");
+}
+
+function openProfileModal() {
+  const u = getUser();
+  if (!u) return;
+  document.getElementById("profile-details-box").innerHTML = `
+    <div><strong>नाव:</strong> ${escapeHtml(u.name)}</div>
+    <div><strong>युजरनेम/ईमेल:</strong> ${escapeHtml(u.email)}</div>
+    <div><strong>पार्श्वभूमी:</strong> ${escapeHtml(u.bg)}</div>
+    <div><strong>ध्येय:</strong> ${escapeHtml(u.role)}</div>
+    <div><strong>प्रोग्रेस:</strong> ${calcOverallProgress(u)}% पूर्ण</div>
+  `;
+  const m = document.getElementById("profile-modal");
+  m.classList.remove("hidden");
+  m.classList.add("flex");
+}
+
+function closeProfileModal() {
+  const m = document.getElementById("profile-modal");
+  m.classList.add("hidden");
+  m.classList.remove("flex");
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  loadState();
+
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => switchView(btn.dataset.nav));
+  });
+
+  document.getElementById("login-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("login-name").value.trim();
+    const email = document.getElementById("login-email").value.trim().toLowerCase();
+    const bg = document.getElementById("login-bg").value;
+    const role = document.getElementById("login-role").value;
+    if (!name || !email) return;
+
+    if (!appState.users[email]) {
+      appState.users[email] = defaultUserProgress(name, email, bg, role);
+    } else {
+      appState.users[email].name = name;
+      appState.users[email].bg = bg;
+      appState.users[email].role = role;
+    }
+    appState.currentUser = email;
+    saveState("लॉगिन यशस्वी! डेटा ऑटो-सेव्ह सुरू आहे.");
+    closeAuthModal();
+    updateHeader();
+    switchView("dashboard");
+  });
+
+  document.getElementById("open-profile-btn").addEventListener("click", openProfileModal);
+  document.getElementById("close-profile-modal").addEventListener("click", closeProfileModal);
+  document.getElementById("close-profile-btn-2").addEventListener("click", closeProfileModal);
+  document.getElementById("switch-user-btn").addEventListener("click", () => {
+    closeProfileModal();
+    openAuthModal();
+  });
+
+  document.getElementById("export-data-btn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "qa_marathi_progress_backup.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("प्रोग्रेस बॅकअप डाउनलोड झाला!");
+  });
+
+  document.getElementById("import-data-input").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (parsed && parsed.users) {
+          appState = parsed;
+          saveState("डेटा यशस्वीरित्या Restore झाला!");
+          closeProfileModal();
+          updateHeader();
+          switchView(uiState.activeView);
+        }
+      } catch {
+        showToast("चुकीची JSON फाईल!", "error");
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  document.getElementById("trigger-print-pdf-btn").addEventListener("click", () => window.print());
+  document.getElementById("download-html-notes-btn").addEventListener("click", downloadHtmlNotes);
+  document.getElementById("close-pdf-modal-btn").addEventListener("click", closePdfModal);
+
+  if (!getUser()) {
+    openAuthModal();
+  } else {
+    updateHeader();
+    switchView("dashboard");
+  }
+});
+</script>
+</body>
+</html>
